@@ -276,9 +276,15 @@
                     <span class="bg-emerald-800 text-emerald-200 text-[10px] px-2 py-0.5 rounded font-bold">Ativo</span>
                 </div>
                 <p class="text-[11px] text-emerald-200/80">Insira os números do sorteio separados por vírgula:</p>
-                <div class="flex gap-2">
-                    <input type="text" id="checkResultInput" placeholder="Ex: 05, 12, 23, 34, 45, 58" class="bg-emerald-950 border border-emerald-700 rounded-xl px-3 py-2 text-xs text-white placeholder-emerald-600 outline-none w-full font-mono">
-                    <button id="checkResultBtn" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-xs transition cursor-pointer">Conferir</button>
+                <div class="flex flex-col gap-2">
+                    <div class="flex gap-2">
+                        <input type="text" id="checkResultInput" placeholder="Ex: 05, 12, 23, 34, 45, 58" class="bg-emerald-950 border border-emerald-700 rounded-xl px-3 py-2 text-xs text-white placeholder-emerald-600 outline-none w-full font-mono">
+                        <button id="checkResultBtn" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-xs transition cursor-pointer">Conferir</button>
+                    </div>
+                    <div id="checkTrevosWrapper" class="hidden flex items-center gap-2 bg-indigo-950/80 border border-indigo-500/50 rounded-xl px-3 py-2">
+                        <span class="text-[11px] font-bold text-indigo-300 whitespace-nowrap">🍀 Trevos (1-6):</span>
+                        <input type="text" id="checkTrevosInput" placeholder="Ex: 2, 5" class="bg-transparent text-xs text-white placeholder-indigo-400 outline-none w-full font-mono">
+                    </div>
                 </div>
                 <div id="checkFeedback" class="text-[11px] font-medium text-emerald-300 hidden"></div>
 
@@ -392,6 +398,8 @@
         const lastDrawNumber = document.getElementById('lastDrawNumber');
         const lastDrawBalls = document.getElementById('lastDrawBalls');
         const checkResultInput = document.getElementById('checkResultInput');
+        const checkTrevosWrapper = document.getElementById('checkTrevosWrapper');
+        const checkTrevosInput = document.getElementById('checkTrevosInput');
         const checkResultBtn = document.getElementById('checkResultBtn');
         const checkFeedback = document.getElementById('checkFeedback');
         const gameLegend = document.getElementById('gameLegend');
@@ -413,7 +421,12 @@
                 for (let i = currentCfg.min; i <= currentCfg.max; i++) pool.push(i);
                 pool.sort(() => Math.random() - 0.5);
                 let drawNums = pool.slice(0, currentCfg.defaultPicks).sort((a,b)=>a-b);
-                historicalDraws.push({ concurso: c, numeros: drawNums });
+                let drawTrevos = [];
+                if (currentCfg.hasTrevos) {
+                    let tPool = [1, 2, 3, 4, 5, 6].sort(() => Math.random() - 0.5);
+                    drawTrevos = tPool.slice(0, 2).sort((a,b)=>a-b);
+                }
+                historicalDraws.push({ concurso: c, numeros: drawNums, trevos: drawTrevos });
             }
             processAnalytics();
         }
@@ -460,6 +473,9 @@
                     currentLotteryId = l.id;
                     currentCfg = l;
                     pinnedNumbers = [];
+                    if (dataSourceLabel.innerText.includes('demonstração')) {
+                        historicalDraws = [];
+                    }
                     renderTabs();
                     initCartela();
                 };
@@ -477,6 +493,13 @@
             } else {
                 mirrorOptionWrapper.classList.add('hidden');
                 mirrorBetCheck.checked = false;
+            }
+
+            if (currentCfg.hasTrevos) {
+                checkTrevosWrapper.classList.remove('hidden');
+            } else {
+                checkTrevosWrapper.classList.add('hidden');
+                checkTrevosInput.value = '';
             }
 
             picksSelect.innerHTML = '';
@@ -589,10 +612,16 @@
             if (historicalDraws.length > 0) {
                 const latestDraw = historicalDraws[historicalDraws.length - 1];
                 lastDrawNumber.innerText = `Concurso ${latestDraw.concurso || historicalDraws.length}`;
-                lastDrawBalls.innerHTML = latestDraw.numeros.map(n => {
+                let ballsHTML = latestDraw.numeros.map(n => {
                     let numStr = n < 10 && currentCfg.max > 9 ? '0' + n : (currentCfg.id === 'lotomania' && n === 0 ? '00' : (n < 10 ? '0' + n : n));
                     return `<span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shadow-xs">${numStr}</span>`;
                 }).join('');
+                if (currentCfg.hasTrevos && latestDraw.trevos && latestDraw.trevos.length > 0) {
+                    ballsHTML += `<span class="mx-1 text-slate-500 self-center">|</span>` + latestDraw.trevos.map(t => 
+                        `<span class="w-8 h-8 rounded-full bg-indigo-600 text-white border border-indigo-400 flex items-center justify-center font-bold text-xs shadow-xs" title="Trevo">🍀${t}</span>`
+                    ).join('');
+                }
+                lastDrawBalls.innerHTML = ballsHTML;
             } else {
                 lastDrawNumber.innerText = `Concurso --`;
                 lastDrawBalls.innerHTML = `<span class="text-slate-400 italic">Nenhum concurso disponível.</span>`;
@@ -713,7 +742,7 @@
                 renderExtraArea(drawnTrevos, drawnTeam);
 
                 generatedGames.forEach(gameNums => {
-                    let auditResult = auditGameFrequency(gameNums);
+                    let auditResult = auditGameFrequency(gameNums, drawnTrevos);
                     saveToHistory(currentCfg.name, currentCfg.id, gameNums, auditResult, drawnTeam, drawnTrevos, false);
 
                     if (isMirrorActive) {
@@ -823,14 +852,31 @@
                 renderGrid(selected);
                 renderExtraArea(drawnTrevos, drawnTeam);
 
-                let auditResult = auditGameFrequency(selected);
+                let auditResult = auditGameFrequency(selected, drawnTrevos);
                 saveToHistory(`${currentCfg.name} (Aleatório)`, currentCfg.id, selected, auditResult, drawnTeam, drawnTrevos, false);
 
                 updateCharts();
             }, 450);
         }
 
-        function auditGameFrequency(numbers) {
+        function getMaisMilionariaTier(numHits, trevoHits) {
+            if (numHits === 6 && trevoHits === 2) return '6+2 (Prêmio Máximo)';
+            if (numHits === 6 && trevoHits === 1) return '6+1';
+            if (numHits === 6 && trevoHits === 0) return '6+0';
+            if (numHits === 5 && trevoHits === 2) return '5+2';
+            if (numHits === 5 && trevoHits === 1) return '5+1';
+            if (numHits === 5 && trevoHits === 0) return '5+0';
+            if (numHits === 4 && trevoHits === 2) return '4+2';
+            if (numHits === 4 && trevoHits === 1) return '4+1';
+            if (numHits === 4 && trevoHits === 0) return '4+0';
+            if (numHits === 3 && trevoHits === 2) return '3+2';
+            if (numHits === 3 && trevoHits === 1) return '3+1';
+            if (numHits === 2 && trevoHits === 2) return '2+2';
+            if (numHits === 2 && trevoHits === 1) return '2+1';
+            return null;
+        }
+
+        function auditGameFrequency(numbers, trevos = []) {
             if (!historicalDraws || historicalDraws.length === 0) return null;
             const cfgTiers = currentCfg.tiers || {};
             const minHitsToWin = Math.min(...Object.keys(cfgTiers).map(Number));
@@ -844,7 +890,19 @@
                     if (draw.numeros.includes(n)) hits++;
                 });
 
-                if (hits >= minHitsToWin) {
+                if (currentCfg.hasTrevos) {
+                    let tHits = 0;
+                    if (trevos && draw.trevos) {
+                        trevos.forEach(t => { if (draw.trevos.includes(t)) tHits++; });
+                    }
+                    const tierName = getMaisMilionariaTier(hits, tHits);
+                    if (tierName) {
+                        tierCounts[tierName] = (tierCounts[tierName] || 0) + 1;
+                        if (!mostRecentHit || draw.concurso > mostRecentHit.concurso) {
+                            mostRecentHit = { concurso: draw.concurso, tierName, hits: hits + tHits };
+                        }
+                    }
+                } else if (hits >= minHitsToWin) {
                     const tierName = cfgTiers[hits] || `${hits} Acertos`;
                     tierCounts[tierName] = (tierCounts[tierName] || 0) + 1;
 
@@ -919,7 +977,7 @@
                     </div>
                     <div class="font-mono font-bold text-slate-900 text-xs bg-white p-2 rounded-lg border border-slate-100 flex justify-between items-center">
                         <span>${formattedNums}</span>
-                        ${item.liveHits !== undefined ? `<span class="bg-emerald-600 text-white text-[10px] px-2.5 py-0.5 rounded-full font-bold shadow-xs">${item.liveHits} Acertos</span>` : ''}
+                        ${item.liveHits !== undefined ? `<span class="bg-emerald-600 text-white text-[10px] px-2.5 py-0.5 rounded-full font-bold shadow-xs">${item.liveHits}${item.liveTrevoHits !== undefined ? ' Dez + ' + item.liveTrevoHits + ' 🍀' : ' Acertos'}</span>` : ''}
                     </div>
                     ${extraInfoHTML}
                     <div>${auditHTML}</div>
@@ -976,35 +1034,74 @@
                 return;
             }
 
-            // Cruzar os números digitados contra a Tabela Completa de Histórico (historicalDraws)
+            let drawnTrevos = [];
+            if (currentCfg.hasTrevos && checkTrevosInput.value.trim() !== '') {
+                drawnTrevos = checkTrevosInput.value.split(',').map(n => parseInt(n.trim())).filter(n => !isNaN(n) && n >= 1 && n <= 6);
+            }
+
+            // Também atualizar a conferência ao vivo nos bilhetes salvos (Jogos & Bilhetes)
+            historyData.forEach(item => {
+                if (item.lotteryKey === currentCfg.id) {
+                    let h = 0;
+                    item.numbers.forEach(n => { if (drawn.includes(n)) h++; });
+                    let th = 0;
+                    if (currentCfg.hasTrevos && item.trevos && drawnTrevos.length > 0) {
+                        item.trevos.forEach(t => { if (drawnTrevos.includes(t)) th++; });
+                    }
+                    item.liveHits = h;
+                    item.liveTrevoHits = currentCfg.hasTrevos ? th : undefined;
+                }
+            });
+            renderHistory();
+
+            // Cruzar os números (e trevos) digitados contra a Tabela Completa de Histórico (historicalDraws)
             let scoredDraws = [];
 
             historicalDraws.forEach(draw => {
                 let hits = 0;
                 let matchedNumsList = [];
-                // Verificar quais números do sorteio digitado estavam presentes no concurso da tabela
                 drawn.forEach(n => {
                     if (draw.numeros.includes(n)) {
                         hits++;
                         matchedNumsList.push(n);
                     }
                 });
-                if (hits > 0) {
-                    scoredDraws.push({ concurso: draw.concurso, numerosOficiais: draw.numeros, hits, matchedNumsList });
+
+                let trevoHits = 0;
+                let matchedTrevosList = [];
+                if (currentCfg.hasTrevos && draw.trevos && drawnTrevos.length > 0) {
+                    drawnTrevos.forEach(t => {
+                        if (draw.trevos.includes(t)) {
+                            trevoHits++;
+                            matchedTrevosList.push(t);
+                        }
+                    });
+                }
+
+                if (hits > 0 || trevoHits > 0) {
+                    scoredDraws.push({ 
+                        concurso: draw.concurso, 
+                        numerosOficiais: draw.numeros, 
+                        trevosOficiais: draw.trevos || [],
+                        hits, 
+                        trevoHits,
+                        matchedNumsList,
+                        matchedTrevosList
+                    });
                 }
             });
 
-            // Ordenar do que teve mais acertos para o que teve menos, e pegar os 5 mais relevantes
-            scoredDraws.sort((a, b) => b.hits - a.hits);
-            let top5Draws = scoredDraws.slice(0, 20);
+            // Ordenar por maior relevância: soma ponderada (dezenas + trevos) e desempate por dezenas
+            scoredDraws.sort((a, b) => (b.hits + b.trevoHits) - (a.hits + a.trevoHits) || b.hits - a.hits || b.trevoHits - a.trevoHits);
+            let top20Draws = scoredDraws.slice(0, 20);
 
             checkFeedback.innerText = `Análise concluída na tabela completa! ${scoredDraws.length} concurso(s) histórico(s) apresentaram correspondências.`;
             checkFeedback.classList.remove('hidden');
 
-            renderTableCheckerDashboard(top5Draws, drawn);
+            renderTableCheckerDashboard(top20Draws, drawn, drawnTrevos);
         };
 
-        function renderTableCheckerDashboard(topDraws, drawn) {
+        function renderTableCheckerDashboard(topDraws, drawn, drawnTrevos = []) {
             exclusiveCheckerDashboard.classList.remove('hidden');
             if (topDraws.length === 0) {
                 exclusiveCheckerList.innerHTML = `<div class="text-[11px] text-amber-200/80 text-center py-3 italic">Nenhum concurso na tabela apresentou correspondências com os números informados.</div>`;
@@ -1012,28 +1109,46 @@
             }
 
             exclusiveCheckerList.innerHTML = topDraws.map((item, index) => {
-                // Mostrar os números oficiais daquele concurso da tabela, destacando em amarelo os que bateram com os números digitados
                 let formattedNumsHTML = item.numerosOficiais.map(n => {
                     let num = parseInt(n);
                     let isHit = drawn.includes(num);
                     let numStr = num < 10 && currentCfg.max > 9 ? '0' + num : (currentCfg.id === 'lotomania' && num === 0 ? '00' : (num < 10 ? '0' + num : num));
                     
                     if (isHit) {
-                        return `<span class="w-6 h-6 rounded-full bg-amber-400 text-black font-extrabold flex items-center justify-center text-[10px] shadow-sm ring-2 ring-white/90" title="Número correspondente">${numStr}</span>`;
+                        return `<span class="w-6 h-6 rounded-full bg-amber-400 text-black font-extrabold flex items-center justify-center text-[10px] shadow-sm ring-2 ring-white/90" title="Dezena correspondente">${numStr}</span>`;
                     } else {
                         return `<span class="w-6 h-6 rounded-full bg-black/55 text-orange-200/90 font-medium flex items-center justify-center text-[10px] opacity-75">${numStr}</span>`;
                     }
                 }).join('');
 
+                let formattedTrevosHTML = '';
+                let badgeText = `${item.hits} Acertos na Tabela`;
+
+                if (currentCfg.hasTrevos && item.trevosOficiais && item.trevosOficiais.length > 0) {
+                    const tierLabel = getMaisMilionariaTier(item.hits, item.trevoHits);
+                    badgeText = `${item.hits} Dez + ${item.trevoHits} Trevo${item.trevoHits === 1 ? '' : 's'}${tierLabel ? ' (' + tierLabel + ')' : ''}`;
+                    
+                    formattedTrevosHTML = `<span class="text-orange-300/60 mx-0.5 font-bold">+</span>` + item.trevosOficiais.map(t => {
+                        let tNum = parseInt(t);
+                        let isTHit = drawnTrevos.includes(tNum);
+                        if (isTHit) {
+                            return `<span class="px-1.5 h-6 rounded-full bg-indigo-500 text-white font-extrabold flex items-center justify-center text-[10px] shadow-sm ring-2 ring-amber-300" title="Trevo correspondente">🍀${tNum}</span>`;
+                        } else {
+                            return `<span class="px-1.5 h-6 rounded-full bg-indigo-950/80 text-indigo-300/70 font-medium flex items-center justify-center text-[10px] border border-indigo-700/50">🍀${tNum}</span>`;
+                        }
+                    }).join('');
+                }
+
                 return `
                 <div class="bg-black/50 border border-orange-500/40 rounded-xl p-2.5 flex flex-col gap-1.5 shadow-xs">
-                    <div class="flex justify-between items-center text-[11px]">
+                    <div class="flex justify-between items-center text-[11px] gap-1 flex-wrap">
                         <span class="font-extrabold text-amber-300">Concurso Oficial ${item.concurso}</span>
-                        <span class="bg-gradient-to-r from-amber-500 to-orange-500 text-black font-extrabold px-2 py-0.5 rounded-full text-[10px] shadow-xs">${item.hits} Acertos na Tabela</span>
+                        <span class="bg-gradient-to-r from-amber-500 to-orange-500 text-black font-extrabold px-2 py-0.5 rounded-full text-[10px] shadow-xs">${badgeText}</span>
                     </div>
                     <div class="text-[10px] text-orange-200/80">Sorteio oficial:</div>
                     <div class="flex flex-wrap gap-1 items-center py-0.5">
                         ${formattedNumsHTML}
+                        ${formattedTrevosHTML}
                     </div>
                 </div>`;
             }).join('');
@@ -1113,19 +1228,32 @@
                         json.forEach((row, idx) => {
                             if (idx === 0) return;
                             let nums = [];
+                            let trevos = [];
                             let concNum = idx;
                             row.forEach((cell, cIdx) => {
                                 if (cIdx === 0 && (typeof cell === 'number' || !isNaN(parseInt(cell)))) {
                                     let maybeConc = parseInt(cell);
                                     if (maybeConc > 100) concNum = maybeConc;
+                                    return;
                                 }
                                 let p = parseInt(cell);
-                                if (!isNaN(p) && p >= currentCfg.min && p <= currentCfg.max) {
-                                    if (!nums.includes(p)) nums.push(p);
+                                if (isNaN(p)) return;
+                                if (currentCfg.hasTrevos && nums.length >= 6) {
+                                    if (p >= 1 && p <= 6 && trevos.length < 2 && !trevos.includes(p)) {
+                                        trevos.push(p);
+                                    }
+                                } else if (p >= currentCfg.min && p <= currentCfg.max) {
+                                    if (!nums.includes(p) && nums.length < currentCfg.defaultPicks) {
+                                        nums.push(p);
+                                    }
                                 }
                             });
                             if (nums.length >= Math.min(currentCfg.defaultPicks, 5)) {
-                                tempDraws.push({ concurso: concNum, numeros: nums.sort((a,b)=>a-b) });
+                                tempDraws.push({ 
+                                    concurso: concNum, 
+                                    numeros: nums.sort((a,b)=>a-b),
+                                    trevos: trevos.sort((a,b)=>a-b)
+                                });
                             }
                         });
 
@@ -1139,7 +1267,7 @@
                         statusMessage.className = "mt-2 text-[11px] font-bold text-emerald-600";
                         
                         historyData.forEach(item => {
-                            item.audit = auditGameFrequency(item.numbers);
+                            item.audit = auditGameFrequency(item.numbers, item.trevos || []);
                         });
                         localStorage.setItem('volante_history', JSON.stringify(historyData));
                         renderHistory();
