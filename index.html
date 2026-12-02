@@ -638,19 +638,30 @@
                 </div>
             </div>
 
-            <!-- Conferidor Automático com Dashboard Exclusivo integrado -->
+            <!-- Comparador Avançado: Jogo Gerado vs. Base CSV/XLSX -->
             <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 text-white rounded-3xl shadow-md border border-emerald-700/40 p-5 flex flex-col gap-3">
-                <div class="flex justify-between items-center">
+                <div class="flex justify-between items-center gap-2">
                     <h3 class="font-extrabold text-xs uppercase tracking-wider flex items-center gap-1.5 text-emerald-300">
-                        🎯 Conferidor de Sorteio
+                        🎯 Comparador: Jogo vs. Base
                     </h3>
-                    <span class="bg-emerald-800/80 text-emerald-200 text-[10px] px-2 py-0.5 rounded-md font-bold border border-emerald-600/30">Tempo Real</span>
+                    <span id="comparatorBaseBadge" class="bg-emerald-800/80 text-emerald-200 text-[10px] px-2 py-0.5 rounded-md font-bold border border-emerald-600/30">Base Demo (180)</span>
                 </div>
-                <p class="text-[11px] text-emerald-200/80">Insira as dezenas sorteadas separadas por vírgula:</p>
+                <p class="text-[11px] text-emerald-200/85">Puxe o jogo gerado (ou digite dezenas) e compare contra todos os concursos da sua planilha CSV/XLSX:</p>
                 <div class="flex flex-col gap-2">
+                    <div class="flex items-center gap-1.5">
+                        <button id="pullGeneratedGameBtn" type="button" class="flex-1 bg-indigo-500/30 hover:bg-indigo-500/45 text-indigo-100 border border-indigo-400/40 font-bold px-2.5 py-1.5 rounded-xl text-[11px] transition cursor-pointer flex items-center justify-center gap-1" title="Preenche automaticamente com o jogo gerado atualmente no volante">
+                            <span>✨</span>
+                            <span>Puxar Jogo Gerado</span>
+                        </button>
+                        <label class="bg-amber-500/25 hover:bg-amber-500/40 text-amber-200 border border-amber-400/40 font-bold px-2.5 py-1.5 rounded-xl text-[11px] transition cursor-pointer flex items-center justify-center gap-1 shrink-0" title="Anexar planilha Excel (.xlsx/.xls) ou CSV">
+                            <span>📂</span>
+                            <span>Anexar CSV/XLSX</span>
+                            <input type="file" id="comparatorFileInput" accept=".csv, .xlsx, .xls" class="hidden">
+                        </label>
+                    </div>
                     <div class="flex gap-2">
-                        <input type="text" id="checkResultInput" placeholder="Ex: 05, 12, 23, 34, 45, 58" class="bg-black/40 border border-emerald-600/50 rounded-xl px-3 py-2 text-xs text-white placeholder-emerald-500/60 outline-none focus:border-emerald-400 w-full font-mono">
-                        <button id="checkResultBtn" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black px-4 py-2 rounded-xl text-xs transition cursor-pointer shrink-0">Conferir</button>
+                        <input type="text" id="checkResultInput" placeholder="Ex: 05, 12, 23, 34, 45, 58" class="bg-black/45 border border-emerald-600/50 rounded-xl px-3 py-2 text-xs text-white placeholder-emerald-500/60 outline-none focus:border-emerald-400 w-full font-mono">
+                        <button id="checkResultBtn" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black px-4 py-2 rounded-xl text-xs transition cursor-pointer shrink-0">Comparar</button>
                     </div>
                     <div id="checkTrevosWrapper" class="hidden flex items-center gap-2 bg-indigo-950/80 border border-indigo-500/50 rounded-xl px-3 py-2">
                         <span class="text-[11px] font-bold text-indigo-300 whitespace-nowrap">🍀 Trevos (1-6):</span>
@@ -659,15 +670,32 @@
                 </div>
                 <div id="checkFeedback" class="text-[11px] font-semibold text-emerald-300 hidden"></div>
 
-                <!-- DASHBOARD EXCLUSIVO DENTRO DO CONFERIDOR -->
+                <!-- Resumo Estatístico do Comparativo contra a Base -->
+                <div id="comparatorSummaryGrid" class="hidden grid grid-cols-3 gap-1.5 text-center">
+                    <div class="bg-black/45 border border-emerald-500/30 rounded-xl p-2">
+                        <span class="text-[9px] uppercase text-emerald-300/80 block font-bold">Máx. Acertos</span>
+                        <span id="compMaxHitsVal" class="text-sm font-black text-amber-300 font-mono">0</span>
+                    </div>
+                    <div class="bg-black/45 border border-emerald-500/30 rounded-xl p-2">
+                        <span class="text-[9px] uppercase text-emerald-300/80 block font-bold">Premiações</span>
+                        <span id="compPrizeCountVal" class="text-sm font-black text-emerald-300 font-mono">0x</span>
+                    </div>
+                    <div class="bg-black/45 border border-emerald-500/30 rounded-xl p-2">
+                        <span class="text-[9px] uppercase text-emerald-300/80 block font-bold">Média Acertos</span>
+                        <span id="compAvgHitsVal" class="text-sm font-black text-white font-mono">0.0</span>
+                    </div>
+                </div>
+                <div id="comparatorTiersBreakdown" class="hidden text-[10px] bg-black/40 border border-emerald-500/25 rounded-xl px-3 py-2 text-emerald-200 font-semibold"></div>
+
+                <!-- DASHBOARD EXCLUSIVO DENTRO DO COMPARADOR -->
                 <div id="exclusiveCheckerDashboard" class="bg-gradient-to-br from-amber-600/90 via-orange-700/90 to-black/95 text-white rounded-2xl shadow-inner p-3.5 flex flex-col gap-2.5 border border-orange-400/40 mt-1 hidden">
                     <div class="flex justify-between items-center border-b border-orange-300/25 pb-1.5">
                         <h4 class="font-extrabold text-[11px] uppercase tracking-wider flex items-center gap-1 text-amber-200">
-                            🔥 Top Concursos Correspondentes
+                            🔥 Top Concursos Correspondentes na Base
                         </h4>
-                        <span class="bg-black/60 text-amber-300 text-[9px] px-2 py-0.5 rounded-full font-mono font-bold border border-orange-400/40">Até 20</span>
+                        <span class="bg-black/60 text-amber-300 text-[9px] px-2 py-0.5 rounded-full font-mono font-bold border border-orange-400/40">Top 25</span>
                     </div>
-                    <div id="exclusiveCheckerList" class="flex flex-col gap-2 max-h-56 overflow-y-auto pr-1"></div>
+                    <div id="exclusiveCheckerList" class="flex flex-col gap-2 max-h-64 overflow-y-auto pr-1"></div>
                 </div>
             </div>
 
@@ -850,6 +878,14 @@
         const onlineAccumulatedValue = document.getElementById('onlineAccumulatedValue');
         const onlineRepeatedCount = document.getElementById('onlineRepeatedCount');
         const onlineDrawnNumbersStrip = document.getElementById('onlineDrawnNumbersStrip');
+        const pullGeneratedGameBtn = document.getElementById('pullGeneratedGameBtn');
+        const comparatorFileInput = document.getElementById('comparatorFileInput');
+        const comparatorBaseBadge = document.getElementById('comparatorBaseBadge');
+        const comparatorSummaryGrid = document.getElementById('comparatorSummaryGrid');
+        const compMaxHitsVal = document.getElementById('compMaxHitsVal');
+        const compPrizeCountVal = document.getElementById('compPrizeCountVal');
+        const compAvgHitsVal = document.getElementById('compAvgHitsVal');
+        const comparatorTiersBreakdown = document.getElementById('comparatorTiersBreakdown');
 
         // Tema Claro / Escuro persistente
         function initTheme() {
@@ -946,9 +982,6 @@
             if (onlineObj && Array.isArray(onlineObj.numeros) && onlineObj.numeros.length > 0) {
                 return onlineObj.numeros;
             }
-            if (cfg.id === currentCfg.id && historicalDraws && historicalDraws.length > 0) {
-                return historicalDraws[historicalDraws.length - 1].numeros || [];
-            }
             return [];
         }
 
@@ -1015,16 +1048,7 @@
             const slug = mapLotteryToApiSlug(targetLotteryId);
 
             if (targetLotteryId === 'loteca') {
-                const fallbackLast = historicalDraws.length > 0 ? historicalDraws[historicalDraws.length - 1] : null;
-                if (fallbackLast) {
-                    latestOnlineDrawByLottery[targetLotteryId] = {
-                        concurso: fallbackLast.concurso,
-                        data: 'Base local',
-                        numeros: fallbackLast.numeros,
-                        valorAcumulado: 'Consulte caixa.gov.br',
-                        acumulado: true
-                    };
-                }
+                latestOnlineDrawByLottery[targetLotteryId] = null;
                 if (currentCfg.id === targetLotteryId) {
                     renderOnlineTelemetryBox();
                     onlineStatusBadge.textContent = 'Base local';
@@ -1105,16 +1129,7 @@
             }
 
             if (currentCfg.id === targetLotteryId) {
-                const fallbackLast = historicalDraws.length > 0 ? historicalDraws[historicalDraws.length - 1] : null;
-                if (fallbackLast && !latestOnlineDrawByLottery[targetLotteryId]) {
-                    latestOnlineDrawByLottery[targetLotteryId] = {
-                        concurso: fallbackLast.concurso,
-                        data: 'Base local',
-                        numeros: fallbackLast.numeros,
-                        valorAcumulado: targetCfg.isFestive ? 'Edição Especial (Sem acúmulo)' : 'Indisponível offline (use Buscar)',
-                        acumulado: true
-                    };
-                }
+                latestOnlineDrawByLottery[targetLotteryId] = null;
                 renderOnlineTelemetryBox();
                 if (lastDisplayedGame) renderGrid(lastDisplayedGame);
                 onlineStatusBadge.textContent = 'Offline / Base Local';
@@ -1123,6 +1138,8 @@
         }
 
         fetchOnlineResultBtn.onclick = fetchLatestLotteryFromInternet;
+
+
 
         // Gerador criptográfico sem viés
         function secureRandomInt(maxExclusive) {
@@ -1361,8 +1378,12 @@
             if (historicalDraws.length === 0) {
                 generateDefaultDemoDraws();
                 dataSourceLabel.textContent = `${historicalDraws.length} concursos de demonstração`;
+                if (comparatorBaseBadge) comparatorBaseBadge.textContent = `Base Demo (${historicalDraws.length})`;
             } else {
                 processAnalytics();
+                if (comparatorBaseBadge) {
+                    comparatorBaseBadge.textContent = hasCustomSpreadsheet ? `Planilha (${historicalDraws.length})` : `Base Demo (${historicalDraws.length})`;
+                }
             }
 
             updateBadgeCounters();
@@ -1617,21 +1638,21 @@
         function renderDashboard() {
             demoSubInfo.textContent = `${historicalDraws.length} concursos analisados (Ordem: mais antigo no topo, mais recente na base)`;
 
-            if (historicalDraws.length > 0) {
-                const latestDraw = historicalDraws[historicalDraws.length - 1];
-                lastDrawNumber.textContent = `Concurso ${latestDraw.concurso || historicalDraws.length}`;
-                let ballsHTML = latestDraw.numeros.map(n =>
+            const onlineLatest = latestOnlineDrawByLottery[currentCfg.id];
+            if (onlineLatest && Array.isArray(onlineLatest.numeros) && onlineLatest.numeros.length > 0) {
+                lastDrawNumber.textContent = `Concurso ${onlineLatest.concurso || '--'} (Online)`;
+                let ballsHTML = onlineLatest.numeros.map(n =>
                     `<span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shadow-xs">${formatBallLabel(n)}</span>`
                 ).join('');
-                if (currentCfg.hasTrevos && latestDraw.trevos && latestDraw.trevos.length > 0) {
-                    ballsHTML += `<span class="mx-1 text-slate-500 self-center">|</span>` + latestDraw.trevos.map(t =>
+                if (currentCfg.hasTrevos && onlineLatest.trevos && onlineLatest.trevos.length > 0) {
+                    ballsHTML += `<span class="mx-1 text-slate-500 self-center">|</span>` + onlineLatest.trevos.map(t =>
                         `<span class="w-8 h-8 rounded-full bg-indigo-600 text-white border border-indigo-400 flex items-center justify-center font-bold text-xs shadow-xs" title="Trevo">🍀${t}</span>`
                     ).join('');
                 }
                 lastDrawBalls.innerHTML = ballsHTML;
             } else {
-                lastDrawNumber.textContent = `Concurso --`;
-                lastDrawBalls.innerHTML = `<span class="text-slate-400 italic">Nenhum concurso disponível.</span>`;
+                lastDrawNumber.textContent = `Concurso -- (Somente Online)`;
+                lastDrawBalls.innerHTML = `<span class="text-slate-400 italic">Aguardando consulta online do último concurso.</span>`;
             }
 
             const sortedFreq = Object.entries(globalFrequencyMap).sort((a, b) => b[1] - a[1]);
@@ -1926,6 +1947,12 @@
                 }
 
                 const lastSelected = generatedGames[generatedGames.length - 1];
+                if (checkResultInput) {
+                    checkResultInput.value = lastSelected.map(n => formatBallLabel(n)).join(', ');
+                    if (currentCfg.hasTrevos && drawnTrevos.length > 0 && checkTrevosInput) {
+                        checkTrevosInput.value = drawnTrevos.join(', ');
+                    }
+                }
                 renderGrid(lastSelected);
                 if (currentCfg.isFestive && viradaCanvas) {
                     viradaFestiveBanner.classList.add('animate-pop');
@@ -2080,6 +2107,12 @@
                 }
 
                 const lastSelected = generatedRandomGames[generatedRandomGames.length - 1];
+                if (checkResultInput) {
+                    checkResultInput.value = lastSelected.map(n => formatBallLabel(n)).join(', ');
+                    if (currentCfg.hasTrevos && drawnTrevos.length > 0 && checkTrevosInput) {
+                        checkTrevosInput.value = drawnTrevos.join(', ');
+                    }
+                }
                 renderGrid(lastSelected);
                 if (currentCfg.isFestive && viradaCanvas) {
                     spawnViradaFireworkBurst(window.innerWidth * 0.22, window.innerHeight * 0.24, 65);
@@ -2317,36 +2350,47 @@
             URL.revokeObjectURL(url);
         };
 
-        checkResultBtn.onclick = () => {
+        function runGameBaseComparison() {
             const raw = checkResultInput.value.trim();
             if (!raw) {
-                checkFeedback.textContent = "Digite os números para conferir.";
+                checkFeedback.textContent = "Gere um jogo ou digite as dezenas separadas por vírgula para comparar.";
                 checkFeedback.classList.remove('hidden');
                 exclusiveCheckerDashboard.classList.add('hidden');
+                comparatorSummaryGrid.classList.add('hidden');
+                comparatorTiersBreakdown.classList.add('hidden');
                 return;
             }
-            const drawn = raw.split(',').map(n => parseInt(n.trim())).filter(n => !isNaN(n));
-            if (drawn.length === 0) {
-                checkFeedback.textContent = "Formato inválido. Use números separados por vírgula.";
+            const gameNums = Array.from(new Set(
+                raw.split(/[,\s;-]+/).map(n => parseInt(n.trim(), 10)).filter(n => !isNaN(n) && n >= currentCfg.min && n <= currentCfg.max)
+            )).sort((a, b) => a - b);
+
+            if (gameNums.length === 0) {
+                checkFeedback.textContent = "Formato inválido. Use dezenas válidas separadas por vírgula.";
                 checkFeedback.classList.remove('hidden');
                 exclusiveCheckerDashboard.classList.add('hidden');
+                comparatorSummaryGrid.classList.add('hidden');
+                comparatorTiersBreakdown.classList.add('hidden');
                 return;
             }
 
-            const drawnSet = new Set(drawn);
-            let drawnTrevos = [];
+            // Sincroniza o jogo comparado com o volante e o Raio-X
+            renderGrid(gameNums);
+            renderGameXray(gameNums);
+
+            const gameSet = new Set(gameNums);
+            let gameTrevos = [];
             if (currentCfg.hasTrevos && checkTrevosInput.value.trim() !== '') {
-                drawnTrevos = checkTrevosInput.value.split(',').map(n => parseInt(n.trim())).filter(n => !isNaN(n) && n >= 1 && n <= 6);
+                gameTrevos = checkTrevosInput.value.split(/[,\s;-]+/).map(n => parseInt(n.trim(), 10)).filter(n => !isNaN(n) && n >= 1 && n <= 6);
             }
-            const drawnTrevoSet = new Set(drawnTrevos);
+            const gameTrevoSet = new Set(gameTrevos);
 
             historyData.forEach(item => {
                 if (item.lotteryKey === currentCfg.id) {
                     let h = 0;
-                    item.numbers.forEach(n => { if (drawnSet.has(n)) h++; });
+                    item.numbers.forEach(n => { if (gameSet.has(n)) h++; });
                     let th = 0;
-                    if (currentCfg.hasTrevos && item.trevos && drawnTrevos.length > 0) {
-                        item.trevos.forEach(t => { if (drawnTrevoSet.has(t)) th++; });
+                    if (currentCfg.hasTrevos && item.trevos && gameTrevos.length > 0) {
+                        item.trevos.forEach(t => { if (gameTrevoSet.has(t)) th++; });
                     }
                     item.liveHits = h;
                     item.liveTrevoHits = currentCfg.hasTrevos ? th : undefined;
@@ -2355,18 +2399,35 @@
             renderHistory();
 
             const scoredDraws = [];
+            let maxHits = 0;
+            let totalHitsSum = 0;
+            const tierDistribution = {};
+            const cfgTiers = currentCfg.tiers || {};
+            const minHitsToWin = Math.min(...Object.keys(cfgTiers).map(Number));
+
             for (let idx = 0; idx < historicalDraws.length; idx++) {
                 const draw = historicalDraws[idx];
                 let hits = 0;
                 for (let k = 0; k < draw.numeros.length; k++) {
-                    if (drawnSet.has(draw.numeros[k])) hits++;
+                    if (gameSet.has(draw.numeros[k])) hits++;
                 }
 
                 let trevoHits = 0;
-                if (currentCfg.hasTrevos && draw.trevos && drawnTrevos.length > 0) {
+                if (currentCfg.hasTrevos && draw.trevos && gameTrevos.length > 0) {
                     for (let t = 0; t < draw.trevos.length; t++) {
-                        if (drawnTrevoSet.has(draw.trevos[t])) trevoHits++;
+                        if (gameTrevoSet.has(draw.trevos[t])) trevoHits++;
                     }
+                }
+
+                totalHitsSum += hits;
+                if (hits > maxHits) maxHits = hits;
+
+                if (currentCfg.hasTrevos) {
+                    const tierName = getMaisMilionariaTier(hits, trevoHits);
+                    if (tierName) tierDistribution[tierName] = (tierDistribution[tierName] || 0) + 1;
+                } else if (hits >= minHitsToWin) {
+                    const tierName = cfgTiers[hits] || `${hits} Acertos`;
+                    tierDistribution[tierName] = (tierDistribution[tierName] || 0) + 1;
                 }
 
                 if (hits > 0 || trevoHits > 0) {
@@ -2381,13 +2442,58 @@
             }
 
             scoredDraws.sort((a, b) => (b.hits + b.trevoHits) - (a.hits + a.trevoHits) || b.hits - a.hits || b.trevoHits - a.trevoHits);
-            const top20Draws = scoredDraws.slice(0, 20);
+            const top25Draws = scoredDraws.slice(0, 25);
 
-            checkFeedback.textContent = `Análise concluída! ${scoredDraws.length} concurso(s) com correspondências.`;
+            const totalPrizes = Object.values(tierDistribution).reduce((acc, v) => acc + v, 0);
+            const avgHits = historicalDraws.length > 0 ? (totalHitsSum / historicalDraws.length).toFixed(2) : '0.00';
+            const sourceTag = hasCustomSpreadsheet ? 'planilha CSV/XLSX' : 'base ativa';
+
+            compMaxHitsVal.textContent = `${maxHits} pt${maxHits === 1 ? '' : 's'}`;
+            compPrizeCountVal.textContent = `${totalPrizes}x`;
+            compAvgHitsVal.textContent = avgHits;
+            comparatorSummaryGrid.classList.remove('hidden');
+
+            const tierEntries = Object.entries(tierDistribution);
+            if (tierEntries.length > 0) {
+                comparatorTiersBreakdown.innerHTML = `🏆 <strong>Faixas alcançadas na ${sourceTag}:</strong> ` +
+                    tierEntries.map(([t, c]) => `<span class="inline-block bg-emerald-500/20 border border-emerald-400/30 px-1.5 py-0.5 rounded mx-0.5 text-amber-200">${t}: ${c}x</span>`).join('');
+                comparatorTiersBreakdown.classList.remove('hidden');
+            } else {
+                comparatorTiersBreakdown.innerHTML = `ℹ️ Nenhuma faixa premiada atingida nos <strong>${historicalDraws.length}</strong> concursos da ${sourceTag}.`;
+                comparatorTiersBreakdown.classList.remove('hidden');
+            }
+
+            checkFeedback.textContent = `Comparado (${gameNums.length} dez.) contra ${historicalDraws.length} concursos da ${sourceTag}!`;
             checkFeedback.classList.remove('hidden');
 
-            renderTableCheckerDashboard(top20Draws, drawnSet, drawnTrevoSet);
-        };
+            renderTableCheckerDashboard(top25Draws, gameSet, gameTrevoSet);
+        }
+
+        checkResultBtn.onclick = runGameBaseComparison;
+
+        if (pullGeneratedGameBtn) {
+            pullGeneratedGameBtn.onclick = () => {
+                let sourceNums = lastDisplayedGame;
+                let sourceTrevos = [];
+                if (!sourceNums || sourceNums.length === 0) {
+                    const latestSaved = historyData.find(item => item.lotteryKey === currentCfg.id);
+                    if (latestSaved) {
+                        sourceNums = latestSaved.numbers;
+                        sourceTrevos = latestSaved.trevos || [];
+                    }
+                }
+                if (!sourceNums || sourceNums.length === 0) {
+                    checkFeedback.textContent = "Gere um jogo primeiro no botão 'Gerar Jogo(s)' ou 'Aleatório'.";
+                    checkFeedback.classList.remove('hidden');
+                    return;
+                }
+                checkResultInput.value = sourceNums.map(n => formatBallLabel(n)).join(', ');
+                if (currentCfg.hasTrevos && checkTrevosInput && sourceTrevos.length > 0) {
+                    checkTrevosInput.value = sourceTrevos.join(', ');
+                }
+                runGameBaseComparison();
+            };
+        }
 
         function renderTableCheckerDashboard(topDraws, drawnSet, drawnTrevoSet = new Set()) {
             exclusiveCheckerDashboard.classList.remove('hidden');
@@ -2545,87 +2651,112 @@
             updateCombinatoricsBanner();
         });
 
-        resultFile.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                fileNameDisplay.textContent = file.name;
-                const reader = new FileReader();
-                reader.onload = function(evt) {
-                    try {
-                        const data = new Uint8Array(evt.target.result);
-                        const workbook = XLSX.read(data, { type: 'array' });
-                        const sheet = workbook.Sheets[workbook.SheetNames[0]];
-                        const json = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+        function handleSpreadsheetImport(file, autoCompareAfterLoad = false) {
+            if (!file) return;
+            fileNameDisplay.textContent = file.name;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                try {
+                    const data = new Uint8Array(evt.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const sheet = workbook.Sheets[workbook.SheetNames[0]];
+                    const json = XLSX.utils.sheet_to_json(sheet, { header: 1 });
 
-                        const tempDraws = [];
-                        for (let idx = 1; idx < json.length; idx++) {
-                            const row = json[idx];
-                            if (!Array.isArray(row)) continue;
-                            const nums = [];
-                            const trevos = [];
-                            let concNum = idx;
+                    const tempDraws = [];
+                    for (let idx = 0; idx < json.length; idx++) {
+                        const row = json[idx];
+                        if (!Array.isArray(row)) continue;
+                        const nums = [];
+                        const trevos = [];
+                        let concNum = tempDraws.length + 1;
 
-                            for (let cIdx = 0; cIdx < row.length; cIdx++) {
-                                const cell = row[cIdx];
-                                if (cIdx === 0 && (typeof cell === 'number' || !isNaN(parseInt(cell)))) {
-                                    const maybeConc = parseInt(cell);
-                                    if (maybeConc > 100) {
-                                        concNum = maybeConc;
-                                        continue;
-                                    }
-                                }
-                                const p = parseInt(cell);
-                                if (isNaN(p)) continue;
-                                if (currentCfg.hasTrevos && nums.length >= 6) {
-                                    if (p >= 1 && p <= 6 && trevos.length < 2 && !trevos.includes(p)) {
-                                        trevos.push(p);
-                                    }
-                                } else if (p >= currentCfg.min && p <= currentCfg.max) {
-                                    if (!nums.includes(p) && nums.length < currentCfg.defaultPicks) {
-                                        nums.push(p);
-                                    }
+                        for (let cIdx = 0; cIdx < row.length; cIdx++) {
+                            const cell = row[cIdx];
+                            if (cIdx === 0 && (typeof cell === 'number' || !isNaN(parseInt(cell)))) {
+                                const maybeConc = parseInt(cell);
+                                if (maybeConc > currentCfg.max || (idx > 0 && row.length > currentCfg.defaultPicks)) {
+                                    concNum = maybeConc;
+                                    continue;
                                 }
                             }
-
-                            if (nums.length >= Math.min(currentCfg.defaultPicks, 5)) {
-                                tempDraws.push({
-                                    concurso: concNum,
-                                    numeros: nums.sort((a, b) => a - b),
-                                    trevos: trevos.sort((a, b) => a - b)
-                                });
+                            const p = parseInt(cell);
+                            if (isNaN(p)) continue;
+                            if (currentCfg.hasTrevos && nums.length >= 6) {
+                                if (p >= 1 && p <= 6 && trevos.length < 2 && !trevos.includes(p)) {
+                                    trevos.push(p);
+                                }
+                            } else if (p >= currentCfg.min && p <= currentCfg.max) {
+                                if (!nums.includes(p) && nums.length < currentCfg.defaultPicks) {
+                                    nums.push(p);
+                                }
                             }
                         }
 
-                        if (tempDraws.length > 0) {
-                            historicalDraws = tempDraws;
-                            hasCustomSpreadsheet = true;
+                        if (nums.length >= Math.min(currentCfg.defaultPicks, 5)) {
+                            tempDraws.push({
+                                concurso: concNum,
+                                numeros: currentCfg.id === 'supersete' ? nums : nums.sort((a, b) => a - b),
+                                trevos: trevos.sort((a, b) => a - b)
+                            });
                         }
-
-                        processAnalytics();
-                        dataSourceLabel.textContent = `${historicalDraws.length} concursos carregados da planilha`;
-                        statusMessage.textContent = "Planilha processada e estatísticas atualizadas!";
-                        statusMessage.className = "mt-2 text-[11px] font-bold text-emerald-600 dark:text-emerald-400";
-
-                        historyData.forEach(item => {
-                            item.audit = auditGameFrequency(item.numbers, item.trevos || []);
-                        });
-                        localStorage.setItem('volante_history', JSON.stringify(historyData));
-                        renderHistory();
-                        renderDashboard();
-                        renderOnlineTelemetryBox();
-                        if (lastDisplayedGame) {
-                            renderGrid(lastDisplayedGame);
-                            renderGameXray(lastDisplayedGame);
-                        }
-                        updateCharts();
-                    } catch (err) {
-                        statusMessage.textContent = "Erro ao processar planilha.";
-                        statusMessage.className = "mt-2 text-[11px] font-bold text-rose-600 dark:text-rose-400";
                     }
-                };
-                reader.readAsArrayBuffer(file);
-            }
+
+                    if (tempDraws.length > 0) {
+                        historicalDraws = tempDraws;
+                        hasCustomSpreadsheet = true;
+                        if (comparatorBaseBadge) {
+                            comparatorBaseBadge.textContent = `Planilha (${historicalDraws.length})`;
+                        }
+                    }
+
+                    processAnalytics();
+                    dataSourceLabel.textContent = `${historicalDraws.length} concursos carregados da planilha`;
+                    statusMessage.textContent = `Planilha "${file.name}" carregada (${historicalDraws.length} concursos)!`;
+                    statusMessage.className = "mt-2 text-[11px] font-bold text-emerald-600 dark:text-emerald-400";
+
+                    historyData.forEach(item => {
+                        item.audit = auditGameFrequency(item.numbers, item.trevos || []);
+                    });
+                    localStorage.setItem('volante_history', JSON.stringify(historyData));
+                    renderHistory();
+                    renderDashboard();
+                    renderOnlineTelemetryBox();
+                    if (lastDisplayedGame) {
+                        renderGrid(lastDisplayedGame);
+                        renderGameXray(lastDisplayedGame);
+                    }
+                    updateCharts();
+
+                    if (autoCompareAfterLoad || checkResultInput.value.trim() !== '') {
+                        if (!checkResultInput.value.trim() && lastDisplayedGame) {
+                            checkResultInput.value = lastDisplayedGame.map(n => formatBallLabel(n)).join(', ');
+                        }
+                        if (checkResultInput.value.trim()) {
+                            runGameBaseComparison();
+                        } else {
+                            checkFeedback.textContent = `Base "${file.name}" (${historicalDraws.length} conc.) pronta! Gere ou digite um jogo para comparar.`;
+                            checkFeedback.classList.remove('hidden');
+                        }
+                    }
+                } catch (err) {
+                    statusMessage.textContent = "Erro ao processar planilha.";
+                    statusMessage.className = "mt-2 text-[11px] font-bold text-rose-600 dark:text-rose-400";
+                    checkFeedback.textContent = "Erro ao ler o arquivo CSV/XLSX.";
+                    checkFeedback.classList.remove('hidden');
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        resultFile.addEventListener('change', (e) => {
+            handleSpreadsheetImport(e.target.files[0], false);
         });
+
+        if (comparatorFileInput) {
+            comparatorFileInput.addEventListener('change', (e) => {
+                handleSpreadsheetImport(e.target.files[0], true);
+            });
+        }
 
         generateBtn.onclick = generateGame;
         randomGameBtn.onclick = generateRandomGame;
