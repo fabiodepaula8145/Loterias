@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Volante Digital Pro V8 — Quantitative Lottery & Combinatorial Studio</title>
+    <title>Volante Digital Pro V8 — Especial Mega da Virada & Combinatorial Studio</title>
     <!-- Tailwind CSS v4 -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script>
@@ -42,8 +42,43 @@
         }
         .animate-spinning-ball { animation: spin-fast 0.24s linear infinite; }
 
-        .glass-card {
-            backdrop-filter: blur(12px);
+        /* Tema & Animações Festas de Fim de Ano (Mega da Virada) */
+        @keyframes garland-pulse {
+            0%, 100% { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45), 0 10px 28px -6px rgba(217, 119, 6, 0.28); }
+            50% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.55), 0 14px 34px -6px rgba(220, 38, 38, 0.28); }
+        }
+        .virada-festive-card {
+            animation: garland-pulse 3.2s ease-in-out infinite;
+            border-color: rgba(245, 158, 11, 0.65) !important;
+        }
+
+        @keyframes festive-shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .virada-banner-bg {
+            background: linear-gradient(120deg, #78350f, #b45309, #065f46, #991b1b, #b45309);
+            background-size: 300% 300%;
+            animation: festive-shimmer 7s ease infinite;
+        }
+
+        @keyframes gold-sparkle {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.08); filter: brightness(1.18); }
+        }
+        .virada-ball-festive {
+            animation: gold-sparkle 1.8s ease-in-out infinite;
+        }
+
+        @keyframes float-confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.85; }
+            50% { transform: translateY(-4px) rotate(12deg); opacity: 1; }
+            100% { transform: translateY(0) rotate(0deg); opacity: 0.85; }
+        }
+        .confetti-icon {
+            display: inline-block;
+            animation: float-confetti 2.2s ease-in-out infinite;
         }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -65,9 +100,9 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <h1 class="text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white">Volante Digital</h1>
-                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-gradient-to-r from-emerald-500/15 to-indigo-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 font-extrabold uppercase tracking-wider">Pro V8</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-gradient-to-r from-emerald-500/15 to-amber-500/20 text-emerald-700 dark:text-amber-300 border border-amber-500/30 font-extrabold uppercase tracking-wider">Pro V8 • Virada</span>
                         </div>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Engine combinatória com construção guiada por cotas, cobertura de pares e telemetria</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Engine combinatória com lotes de até 20 jogos, cotas estatísticas e telemetria</p>
                     </div>
                 </div>
 
@@ -107,8 +142,31 @@
         <div class="max-w-[1400px] mx-auto flex items-center gap-1.5" id="lotteryTabsContainer"></div>
     </div>
 
+    <!-- Banner Especial Festas de Fim de Ano (Mega da Virada) -->
+    <div id="viradaFestiveBanner" class="hidden max-w-[1400px] w-full mx-auto px-4 sm:px-6 pt-4">
+        <div class="virada-banner-bg text-white rounded-3xl p-4 sm:p-5 shadow-lg border border-amber-300/50 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-md border border-amber-200/40 flex items-center justify-center text-2xl shrink-0">
+                    <span class="confetti-icon">🥂</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs sm:text-sm font-black uppercase tracking-wider text-amber-200">✨ Concurso Especial • Mega da Virada ✨</span>
+                        <span class="text-[10px] font-extrabold bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full uppercase">Não Acumula</span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-amber-50/95 mt-1">
+                        Celebração de Fim de Ano: selecione até <strong>20 jogos de uma única vez</strong> no desdobramento, com rateio especial (90% Sena • 5% Quina • 5% Quadra).
+                    </p>
+                </div>
+            </div>
+            <button id="viradaQuick20Btn" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl shadow-md transition cursor-pointer whitespace-nowrap shrink-0">
+                🎆 Ativar Lote 20 Jogos
+            </button>
+        </div>
+    </div>
+
     <!-- Faixa de KPIs Executivos da Modalidade Ativa -->
-    <section class="max-w-[1400px] w-full mx-auto px-4 sm:px-6 pt-5">
+    <section class="max-w-[1400px] w-full mx-auto px-4 sm:px-6 pt-4">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
             <div class="bg-white/90 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-2xs flex items-center justify-between">
                 <div>
@@ -133,7 +191,7 @@
             </div>
             <div class="bg-white/90 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-2xs flex items-center justify-between">
                 <div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Cobertura do Fechamento</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Cobertura do Lote</span>
                     <div id="kpiClosureCoverage" class="text-base font-black text-slate-900 dark:text-white mt-0.5">Simples (1x)</div>
                 </div>
                 <span class="w-9 h-9 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center text-sm font-bold">🧩</span>
@@ -155,13 +213,15 @@
                             <select id="picksSelect" class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500 mt-1 cursor-pointer"></select>
                         </div>
                         <div class="flex flex-col">
-                            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Fechamento / Desdobramento</label>
+                            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Fechamento / Lote (Até 20)</label>
                             <select id="closureSelect" class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500 mt-1 cursor-pointer">
                                 <option value="1">Jogo Simples (1 bilhete)</option>
                                 <option value="3">Fechamento Cobertura (3 bilhetes)</option>
                                 <option value="5">Fechamento Cobertura (5 bilhetes)</option>
                                 <option value="8">Fechamento Expandido (8 bilhetes)</option>
                                 <option value="10">Fechamento Matriz (10 bilhetes)</option>
+                                <option value="15">Lote Combinatório (15 bilhetes)</option>
+                                <option value="20">Pacote Máximo (20 bilhetes)</option>
                             </select>
                         </div>
                     </div>
@@ -171,13 +231,24 @@
                             <span>✨</span>
                             <span>Gerar Jogo(s)</span>
                         </button>
-                        <button id="randomGameBtn" class="px-4 py-3 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-extrabold rounded-xl text-xs uppercase tracking-wider transition shadow-md shadow-amber-600/20 flex items-center gap-1.5 cursor-pointer" title="Gerar Jogo Aleatório com Filtros Customizados">
+                        <button id="randomGameBtn" class="px-4 py-3 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-extrabold rounded-xl text-xs uppercase tracking-wider transition shadow-md shadow-amber-600/20 flex items-center gap-1.5 cursor-pointer" title="Gerar Jogo(s) Aleatório(s) com Filtros Customizados">
                             <span>🎲</span>
                             <span>Aleatório</span>
                         </button>
                         <button id="clearBtn" class="px-4 py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold rounded-xl text-xs transition cursor-pointer">
                             Limpar
                         </button>
+                    </div>
+                </div>
+
+                <!-- Faixa de Probabilidade Combinatória & Custo Estimado do Lote -->
+                <div class="bg-slate-50/90 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-slate-600 dark:text-slate-300">📐 Probabilidade Prêmio Máximo (1 bilhete):</span>
+                        <span id="combOddsBadge" class="font-extrabold text-indigo-600 dark:text-indigo-400 font-mono">1 em 50.063.860</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="batchCostBadge" class="font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 rounded-lg font-mono">Custo lote (1j): R$ 6,00</span>
                     </div>
                 </div>
 
@@ -264,7 +335,7 @@
             </div>
 
             <!-- Cartela / Volante Interativo -->
-            <div class="bg-white/90 dark:bg-slate-900/85 rounded-3xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 flex flex-col items-center relative overflow-hidden">
+            <div id="cartelaCardContainer" class="bg-white/90 dark:bg-slate-900/85 rounded-3xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 flex flex-col items-center relative overflow-hidden transition-all">
                 <div class="w-full flex flex-wrap justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3.5 mb-4 gap-2">
                     <div>
                         <h3 id="cartelaTitle" class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wide">Mega-Sena</h3>
@@ -438,12 +509,15 @@
 
             <!-- Histórico & Bilhetes Salvos -->
             <div class="bg-white/90 dark:bg-slate-900/85 rounded-3xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col h-[420px]">
-                <div class="flex justify-between items-center mb-3 pb-2.5 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex justify-between items-center mb-3 pb-2.5 border-b border-slate-100 dark:border-slate-800 gap-2">
                     <div class="flex items-center gap-2">
                         <h3 class="font-black text-slate-900 dark:text-white text-xs uppercase tracking-wider">🎟️ Jogos & Bilhetes</h3>
                         <span id="historyCountBadge" class="text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full">0</span>
                     </div>
-                    <button id="clearHistoryBtn" class="text-[11px] text-rose-600 hover:text-rose-500 font-bold cursor-pointer">Apagar</button>
+                    <div class="flex items-center gap-2.5">
+                        <button id="copyAllCurrentBtn" class="text-[11px] text-indigo-600 dark:text-indigo-400 hover:opacity-75 font-bold cursor-pointer" title="Copiar últimos jogos da modalidade ativa">📋 Copiar Lote</button>
+                        <button id="clearHistoryBtn" class="text-[11px] text-rose-600 hover:text-rose-500 font-bold cursor-pointer">Apagar</button>
+                    </div>
                 </div>
                 <div id="historyList" class="flex-grow overflow-y-auto space-y-2.5 pr-1 text-xs">
                     <div class="text-center text-slate-400 py-16 font-medium">Nenhum jogo gerado ainda.</div>
@@ -454,10 +528,10 @@
 
     <!-- Rodapé -->
     <footer class="border-t border-slate-200/80 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 backdrop-blur-md py-4 text-center text-xs text-slate-500 dark:text-slate-400 mt-6 font-medium">
-        Volante Digital Pro V8 &bull; Construção Guiada por Cotas, Cobertura de Pares & Telemetria Estatística
+        Volante Digital Pro V8 &bull; Especial Mega da Virada (Lotes até 20 Jogos), Cotas Combinatórias & Telemetria Estatística
     </footer>
 
-    <!-- Lógica JavaScript V8 (Alta Performance & Geração Heurística) -->
+    <!-- Lógica JavaScript V8 (Corrigida & Completa) -->
     <script>
         const timemaniaTeams = [
             "ABC/RN", "Águia de Marabá/PA", "Altos/PI", "Amazonas/FC", "América/MG", "América/RN", "América/SP", 
@@ -471,16 +545,17 @@
         ];
 
         const lotteries = [
-            { id: 'megasena', name: 'Mega-Sena', min: 1, max: 60, cols: 10, defaultPicks: 6, pickMax: 15, accent: '#059669', tiers: {4: 'Quadra', 5: 'Quina', 6: 'Sena'} },
-            { id: 'quina', name: 'Quina', min: 1, max: 80, cols: 10, defaultPicks: 5, pickMax: 15, accent: '#7c3aed', tiers: {2: 'Duque', 3: 'Terno', 4: 'Quadra', 5: 'Quina'} },
-            { id: 'lotofacil', name: 'Lotofácil', min: 1, max: 25, cols: 5, defaultPicks: 15, pickMax: 20, accent: '#a21caf', tiers: {11: '11 Pts', 12: '12 Pts', 13: '13 Pts', 14: '14 Pts', 15: '15 Pts'} },
-            { id: 'lotomania', name: 'Lotomania', min: 0, max: 99, cols: 10, defaultPicks: 50, pickMax: 50, accent: '#ea580c', tiers: {15: '15 Pts', 16: '16 Pts', 17: '17 Pts', 18: '18 Pts', 19: '19 Pts', 20: '20 Pts'} },
-            { id: 'timemania', name: 'Timemania', min: 1, max: 80, cols: 10, defaultPicks: 10, pickMax: 10, hasTeam: true, accent: '#d97706', tiers: {3: '3 Acertos', 4: '4 Acertos', 5: '5 Acertos', 6: '6 Acertos', 7: '7 Acertos'} },
-            { id: 'duplasena', name: 'Dupla Sena', min: 1, max: 50, cols: 10, defaultPicks: 6, pickMax: 15, accent: '#dc2626', tiers: {4: 'Quadra', 5: 'Quina', 6: 'Sena'} },
-            { id: 'diadesorte', name: 'Dia de Sorte', min: 1, max: 31, cols: 10, defaultPicks: 7, pickMax: 15, accent: '#0284c7', tiers: {4: '4 Acertos', 5: '5 Acertos', 6: '6 Acertos', 7: '7 Acertos'} },
-            { id: 'supersete', name: 'Super Sete', min: 0, max: 9, cols: 10, defaultPicks: 7, pickMax: 7, accent: '#0d9488', tiers: {3: '3 Acertos', 4: '4 Acertos', 5: '5 Acertos', 6: '6 Acertos', 7: '7 Acertos'} },
-            { id: 'maismilionaria', name: '+Milionária', min: 1, max: 50, cols: 10, defaultPicks: 6, pickMax: 12, hasTrevos: true, trevosMin: 1, trevosMax: 6, trevosPicks: 2, accent: '#4338ca', tiers: {4: 'Quadra', 5: 'Quina', 6: 'Prêmio'} },
-            { id: 'loteca', name: 'Loteca', min: 1, max: 14, cols: 7, defaultPicks: 14, pickMax: 14, accent: '#b45309', tiers: {13: '13 Acertos', 14: '14 Acertos'} }
+            { id: 'megasena', name: 'Mega-Sena', min: 1, max: 60, cols: 10, defaultPicks: 6, pickMax: 15, accent: '#059669', unitPrice: 6.0, tiers: {4: 'Quadra', 5: 'Quina', 6: 'Sena'} },
+            { id: 'megavirada', name: '🎄 Mega da Virada', min: 1, max: 60, cols: 10, defaultPicks: 6, pickMax: 15, accent: '#d97706', unitPrice: 6.0, isFestive: true, tiers: {4: 'Quadra', 5: 'Quina', 6: 'Sena'} },
+            { id: 'quina', name: 'Quina', min: 1, max: 80, cols: 10, defaultPicks: 5, pickMax: 15, accent: '#7c3aed', unitPrice: 3.0, tiers: {2: 'Duque', 3: 'Terno', 4: 'Quadra', 5: 'Quina'} },
+            { id: 'lotofacil', name: 'Lotofácil', min: 1, max: 25, cols: 5, defaultPicks: 15, pickMax: 20, accent: '#a21caf', unitPrice: 3.5, tiers: {11: '11 Pts', 12: '12 Pts', 13: '13 Pts', 14: '14 Pts', 15: '15 Pts'} },
+            { id: 'lotomania', name: 'Lotomania', min: 0, max: 99, cols: 10, defaultPicks: 50, pickMax: 50, accent: '#ea580c', unitPrice: 3.0, tiers: {15: '15 Pts', 16: '16 Pts', 17: '17 Pts', 18: '18 Pts', 19: '19 Pts', 20: '20 Pts'} },
+            { id: 'timemania', name: 'Timemania', min: 1, max: 80, cols: 10, defaultPicks: 10, pickMax: 10, hasTeam: true, accent: '#d97706', unitPrice: 3.5, tiers: {3: '3 Acertos', 4: '4 Acertos', 5: '5 Acertos', 6: '6 Acertos', 7: '7 Acertos'} },
+            { id: 'duplasena', name: 'Dupla Sena', min: 1, max: 50, cols: 10, defaultPicks: 6, pickMax: 15, accent: '#dc2626', unitPrice: 3.0, tiers: {4: 'Quadra', 5: 'Quina', 6: 'Sena'} },
+            { id: 'diadesorte', name: 'Dia de Sorte', min: 1, max: 31, cols: 10, defaultPicks: 7, pickMax: 15, accent: '#0284c7', unitPrice: 2.5, tiers: {4: '4 Acertos', 5: '5 Acertos', 6: '6 Acertos', 7: '7 Acertos'} },
+            { id: 'supersete', name: 'Super Sete', min: 0, max: 9, cols: 10, defaultPicks: 7, pickMax: 7, accent: '#0d9488', unitPrice: 2.5, tiers: {3: '3 Acertos', 4: '4 Acertos', 5: '5 Acertos', 6: '6 Acertos', 7: '7 Acertos'} },
+            { id: 'maismilionaria', name: '+Milionária', min: 1, max: 50, cols: 10, defaultPicks: 6, pickMax: 12, hasTrevos: true, trevosMin: 1, trevosMax: 6, trevosPicks: 2, accent: '#4338ca', unitPrice: 6.0, tiers: {4: 'Quadra', 5: 'Quina', 6: 'Prêmio'} },
+            { id: 'loteca', name: 'Loteca', min: 1, max: 14, cols: 7, defaultPicks: 14, pickMax: 14, accent: '#b45309', unitPrice: 4.0, tiers: {13: '13 Acertos', 14: '14 Acertos'} }
         ];
 
         const profileDescriptions = {
@@ -527,6 +602,7 @@
         const lotteryTabsContainer = document.getElementById('lotteryTabsContainer');
         const headerIconBox = document.getElementById('headerIconBox');
         const dataSourceLabel = document.getElementById('dataSourceLabel');
+        const cartelaCardContainer = document.getElementById('cartelaCardContainer');
         const cartelaTitle = document.getElementById('cartelaTitle');
         const cartelaSubtitle = document.getElementById('cartelaSubtitle');
         const numbersGrid = document.getElementById('numbersGrid');
@@ -585,6 +661,11 @@
         const randHotColdFilter = document.getElementById('randHotColdFilter');
         const randSumMin = document.getElementById('randSumMin');
         const randSumMax = document.getElementById('randSumMax');
+        const viradaFestiveBanner = document.getElementById('viradaFestiveBanner');
+        const viradaQuick20Btn = document.getElementById('viradaQuick20Btn');
+        const combOddsBadge = document.getElementById('combOddsBadge');
+        const batchCostBadge = document.getElementById('batchCostBadge');
+        const copyAllCurrentBtn = document.getElementById('copyAllCurrentBtn');
 
         // Tema Claro / Escuro persistente
         function initTheme() {
@@ -614,6 +695,79 @@
         document.getElementById('themeToggleBtn').onclick = toggleTheme;
         document.getElementById('themeToggleBtnMobile').onclick = toggleTheme;
         exportPdfBtn.onclick = () => window.print();
+
+        viradaQuick20Btn.onclick = () => {
+            closureSelect.value = '20';
+            updateKpiStrip();
+            updateCombinatoricsBanner();
+            generateGame();
+        };
+
+        function combinationsCount(n, k) {
+            if (k < 0 || k > n) return 0;
+            if (k === 0 || k === n) return 1;
+            const kk = Math.min(k, n - k);
+            let res = 1;
+            for (let i = 1; i <= kk; i++) {
+                res = (res * (n - kk + i)) / i;
+            }
+            return Math.round(res);
+        }
+
+        function getUnitPriceForCfg(cfg, picks) {
+            const base = cfg.unitPrice || 3.5;
+            if (cfg.id === 'lotofacil' && picks > 15) {
+                return base * combinationsCount(picks, 15);
+            }
+            const mult = combinationsCount(picks, cfg.defaultPicks);
+            return base * Math.max(1, mult);
+        }
+
+        function updateCombinatoricsBanner() {
+            const picks = parseInt(picksSelect.value) || currentCfg.defaultPicks;
+            const closure = parseInt(closureSelect.value) || 1;
+            const totalPool = currentCfg.max - currentCfg.min + 1;
+
+            if (currentCfg.id === 'supersete') {
+                const odds = Math.pow(10, picks);
+                combOddsBadge.textContent = `1 em ${odds.toLocaleString('pt-BR')}`;
+            } else if (currentCfg.id === 'loteca') {
+                const odds = Math.pow(3, picks);
+                combOddsBadge.textContent = `1 em ${odds.toLocaleString('pt-BR')}`;
+            } else {
+                const totalComb = combinationsCount(totalPool, currentCfg.defaultPicks);
+                const ticketComb = combinationsCount(picks, currentCfg.defaultPicks);
+                const odds = Math.max(1, Math.round(totalComb / Math.max(1, ticketComb)));
+                combOddsBadge.textContent = `1 em ${odds.toLocaleString('pt-BR')}`;
+            }
+
+            const unitCost = getUnitPriceForCfg(currentCfg, picks);
+            const batchTotal = unitCost * closure;
+            batchCostBadge.textContent = `Custo lote (${closure}j): R$ ${batchTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+
+        copyAllCurrentBtn.onclick = () => {
+            const matching = historyData.filter(item => item.lotteryKey === currentCfg.id).slice(0, 20);
+            if (matching.length === 0) {
+                checkFeedback.textContent = `Nenhum jogo de ${currentCfg.name} salvo no histórico para copiar.`;
+                checkFeedback.classList.remove('hidden');
+                return;
+            }
+            const textBlock = matching.map((item, idx) => {
+                const formatted = item.numbers.map(n => formatBallLabel(n, currentCfg)).join(' - ');
+                return `Jogo ${idx + 1}: [${formatted}]`;
+            }).join('\n');
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textBlock).then(() => {
+                    checkFeedback.textContent = `${matching.length} jogo(s) de ${currentCfg.name} copiados para a área de transferência!`;
+                    checkFeedback.classList.remove('hidden');
+                }).catch(() => {
+                    checkFeedback.textContent = `Jogos prontos: ${matching.length} bilhete(s) formatados.`;
+                    checkFeedback.classList.remove('hidden');
+                });
+            }
+        };
 
         // Gerador criptográfico sem viés
         function secureRandomInt(maxExclusive) {
@@ -727,7 +881,6 @@
                 }
             });
 
-            // Atrasos exatos em O(N * D)
             for (let i = currentCfg.min; i <= currentCfg.max; i++) {
                 let foundDelay = totalDraws;
                 for (let idx = totalDraws - 1; idx >= 0; idx--) {
@@ -786,7 +939,7 @@
             }
 
             const closureVal = parseInt(closureSelect.value) || 1;
-            kpiClosureCoverage.textContent = closureVal === 1 ? 'Simples (1x)' : `Cobertura (${closureVal}j)`;
+            kpiClosureCoverage.textContent = closureVal === 1 ? 'Simples (1x)' : `Lote (${closureVal}j)`;
         }
 
         function updateSidebarStatsCard() {
@@ -808,11 +961,17 @@
             lotteries.forEach(l => {
                 const btn = document.createElement('button');
                 const active = l.id === currentLotteryId;
-                btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
-                    active
-                        ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20'
-                        : 'bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
-                }`;
+                let btnStyle = '';
+                if (active) {
+                    btnStyle = l.isFestive
+                        ? 'bg-gradient-to-r from-amber-500 via-orange-600 to-red-600 text-white shadow-md shadow-amber-500/30 ring-1 ring-amber-300'
+                        : 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20';
+                } else {
+                    btnStyle = l.isFestive
+                        ? 'bg-amber-500/15 dark:bg-amber-500/20 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 border border-amber-500/30'
+                        : 'bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300';
+                }
+                btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${btnStyle}`;
                 btn.textContent = l.name;
                 btn.onclick = () => {
                     currentLotteryId = l.id;
@@ -861,6 +1020,10 @@
             renderExtraArea([]);
             renderDashboard();
             updateCharts();
+
+            viradaFestiveBanner.classList.toggle('hidden', !currentCfg.isFestive);
+            cartelaCardContainer.classList.toggle('virada-festive-card', Boolean(currentCfg.isFestive));
+            updateCombinatoricsBanner();
             if (!lastDisplayedGame) gameXrayPanel.classList.add('hidden');
         }
 
@@ -916,7 +1079,17 @@
                 } else if (isExcluded) {
                     colorClass = 'border-rose-400 bg-rose-100/80 dark:bg-rose-500/20 text-rose-800 dark:text-rose-300 line-through opacity-75';
                 } else if (isSelectedInGame) {
-                    if (hot10Set.has(i)) {
+                    if (currentCfg.isFestive) {
+                        if (hot10Set.has(i)) {
+                            colorClass = 'bg-gradient-to-br from-emerald-500 to-emerald-700 text-white border-amber-300 shadow-md virada-ball-festive ring-2 ring-amber-300 font-black';
+                        } else if (cold10Set.has(i)) {
+                            colorClass = 'bg-gradient-to-br from-amber-400 to-orange-600 text-slate-950 border-amber-200 shadow-md virada-ball-festive ring-2 ring-amber-200 font-black';
+                        } else if (delayedSet.has(i)) {
+                            colorClass = 'bg-gradient-to-br from-rose-500 to-red-700 text-white border-amber-300 shadow-md virada-ball-festive ring-2 ring-amber-300 font-black';
+                        } else {
+                            colorClass = 'bg-gradient-to-br from-amber-500 to-yellow-600 text-slate-950 border-amber-200 shadow-md virada-ball-festive ring-2 ring-amber-300 font-black';
+                        }
+                    } else if (hot10Set.has(i)) {
                         colorClass = 'bg-emerald-600 text-white border-emerald-700 shadow-md animate-pop font-black';
                     } else if (cold10Set.has(i)) {
                         colorClass = 'bg-amber-500 text-white border-amber-600 shadow-md animate-pop font-black';
@@ -1000,7 +1173,6 @@
             };
             const primes = nums.filter(isPrime).length;
 
-            // Backtest rápido sobre histórico carregado
             const audit = auditGameFrequency(nums);
             if (audit && audit.tierCounts) {
                 const totalPrizes = Object.values(audit.tierCounts).reduce((a, b) => a + b, 0);
@@ -1138,7 +1310,6 @@
             }).join('');
         }
 
-        // Cache e cálculo de pesos estatísticos por perfil
         function getCachedWeights(profile) {
             const key = `${currentLotteryId}_${profile}_${excludedNumbers.join(',')}`;
             if (cachedWeights[key]) return cachedWeights[key];
@@ -1174,7 +1345,6 @@
             return weights;
         }
 
-        // Geração guiada por cotas (paridade + colunas) para evitar rejeição cega em excesso
         function buildQuotaGuidedCandidate(availableCandidates, weightsMap, neededCount, picksCount) {
             if (neededCount <= 0) return [...pinnedNumbers].sort((a, b) => a - b);
 
@@ -1210,7 +1380,6 @@
             const usedCols = new Set(alreadyPicked.map(n => (n - currentCfg.min) % Math.max(1, currentCfg.cols)));
 
             while (chosen.length < count && localPool.length > 0) {
-                // Pequeno bônus para colunas ainda não representadas quando o filtro de distribuição está ativo
                 let totalWeight = 0;
                 const itemWeights = new Array(localPool.length);
 
@@ -1297,7 +1466,6 @@
             return true;
         }
 
-        // Sobreposição máxima entre candidato e jogos já gerados no fechamento
         function maxOverlapWithExisting(candidate, existingGames) {
             if (existingGames.length === 0) return 0;
             const candSet = new Set(candidate);
@@ -1314,12 +1482,13 @@
 
         function generateGame() {
             const picksCount = parseInt(picksSelect.value);
-            const closureCount = parseInt(closureSelect.value);
+            const rawClosure = parseInt(closureSelect.value);
+            const closureCount = Math.min(20, Math.max(1, rawClosure || 1));
             const isMirrorActive = currentCfg.id === 'lotomania' && mirrorBetCheck.checked;
 
             const allBalls = document.querySelectorAll('.number-ball');
             allBalls.forEach(ball => {
-                ball.className = `number-ball w-10 h-10 rounded-full border-2 border-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 flex items-center justify-center font-bold text-xs text-emerald-800 dark:text-emerald-200 animate-spinning-ball`;
+                ball.className = `number-ball w-10 h-10 rounded-full border-2 ${currentCfg.isFestive ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-200' : 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200'} flex items-center justify-center font-bold text-xs animate-spinning-ball`;
             });
 
             setTimeout(() => {
@@ -1381,11 +1550,15 @@
 
                 const lastSelected = generatedGames[generatedGames.length - 1];
                 renderGrid(lastSelected);
+                if (currentCfg.isFestive) {
+                    viradaFestiveBanner.classList.add('animate-pop');
+                    setTimeout(() => viradaFestiveBanner.classList.remove('animate-pop'), 450);
+                }
                 renderGameXray(lastSelected);
                 renderExtraArea(drawnTrevos, drawnTeam);
 
                 const profileNames = { balanced: 'Equil.', hot: 'Quentes', cold: 'Frias', delayed: 'Atras.' };
-                const labelSuffix = closureCount > 1 ? `Fech. ${closureCount}j • ${profileNames[currentProfile]}` : profileNames[currentProfile];
+                const labelSuffix = closureCount > 1 ? `Lote ${closureCount}j • ${profileNames[currentProfile]}` : profileNames[currentProfile];
 
                 generatedGames.forEach(gameNums => {
                     const auditResult = auditGameFrequency(gameNums, drawnTrevos);
@@ -1409,6 +1582,7 @@
 
         function generateRandomGame() {
             const picksCount = parseInt(picksSelect.value);
+            const closureCount = Math.min(20, Math.max(1, parseInt(closureSelect.value) || 1));
             const parityMode = randParityFilter.value;
             const hotColdMode = randHotColdFilter.value;
             const sumMin = parseInt(randSumMin.value) || 0;
@@ -1420,7 +1594,6 @@
             });
 
             setTimeout(() => {
-                let selected = null;
                 const profileToUse = hotColdMode === 'random' ? null : hotColdMode;
                 const weightsMap = profileToUse ? getCachedWeights(profileToUse) : null;
 
@@ -1431,42 +1604,51 @@
                     if (!pinnedSet.has(i) && !excludedSet.has(i)) availableCandidates.push(i);
                 }
                 const neededFromPool = Math.max(0, picksCount - pinnedNumbers.length);
+                const generatedRandoms = [];
+                const seenSignatures = new Set();
 
-                for (let attempt = 0; attempt < 350; attempt++) {
-                    const sampled = weightsMap
-                        ? pickWeightedSubset(availableCandidates, weightsMap, neededFromPool, pinnedNumbers)
-                        : fisherYatesShuffle(availableCandidates).slice(0, neededFromPool);
+                for (let ticketIdx = 0; ticketIdx < closureCount; ticketIdx++) {
+                    let selected = null;
+                    for (let attempt = 0; attempt < 350; attempt++) {
+                        const sampled = weightsMap
+                            ? pickWeightedSubset(availableCandidates, weightsMap, neededFromPool, pinnedNumbers)
+                            : fisherYatesShuffle(availableCandidates).slice(0, neededFromPool);
 
-                    const temp = [...pinnedNumbers, ...sampled].sort((a, b) => a - b);
-                    if (temp.length < picksCount) continue;
+                        const temp = [...pinnedNumbers, ...sampled].sort((a, b) => a - b);
+                        if (temp.length < picksCount) continue;
+                        const sig = temp.join(',');
+                        if (seenSignatures.has(sig)) continue;
 
-                    const evens = temp.filter(n => n % 2 === 0).length;
-                    const odds = picksCount - evens;
+                        const evens = temp.filter(n => n % 2 === 0).length;
+                        const odds = picksCount - evens;
 
-                    if (parityMode === 'balanced' && Math.abs(evens - odds) > 2) continue;
-                    if (parityMode === 'moreEven' && evens <= odds) continue;
-                    if (parityMode === 'moreOdd' && odds <= evens) continue;
+                        if (parityMode === 'balanced' && Math.abs(evens - odds) > 2) continue;
+                        if (parityMode === 'moreEven' && evens <= odds) continue;
+                        if (parityMode === 'moreOdd' && odds <= evens) continue;
 
-                    const sum = temp.reduce((acc, curr) => acc + curr, 0);
-                    if (randSumMin.value && sum < sumMin) continue;
-                    if (randSumMax.value && sum > sumMax) continue;
+                        const sum = temp.reduce((acc, curr) => acc + curr, 0);
+                        if (randSumMin.value && sum < sumMin) continue;
+                        if (randSumMax.value && sum > sumMax) continue;
 
-                    if (filterConsecutivos.checked) {
-                        let seq = 1, maxSeq = 1;
-                        for (let i = 1; i < temp.length; i++) {
-                            if (temp[i] === temp[i - 1] + 1) { seq++; maxSeq = Math.max(maxSeq, seq); }
-                            else seq = 1;
+                        if (filterConsecutivos.checked) {
+                            let seq = 1, maxSeq = 1;
+                            for (let i = 1; i < temp.length; i++) {
+                                if (temp[i] === temp[i - 1] + 1) { seq++; maxSeq = Math.max(maxSeq, seq); }
+                                else seq = 1;
+                            }
+                            if (maxSeq > (picksCount >= 15 ? 4 : 2)) continue;
                         }
-                        if (maxSeq > (picksCount >= 15 ? 4 : 2)) continue;
+
+                        selected = temp;
+                        break;
                     }
 
-                    selected = temp;
-                    break;
-                }
-
-                if (!selected) {
-                    const sampled = fisherYatesShuffle(availableCandidates).slice(0, neededFromPool);
-                    selected = [...pinnedNumbers, ...sampled].sort((a, b) => a - b);
+                    if (!selected) {
+                        const sampled = fisherYatesShuffle(availableCandidates).slice(0, neededFromPool);
+                        selected = [...pinnedNumbers, ...sampled].sort((a, b) => a - b);
+                    }
+                    generatedRandoms.push(selected);
+                    seenSignatures.add(selected.join(','));
                 }
 
                 const drawnTeam = currentCfg.hasTeam ? timemaniaTeams[secureRandomInt(timemaniaTeams.length)] : '';
@@ -1477,12 +1659,16 @@
                     drawnTrevos = fisherYatesShuffle(trevPool).slice(0, currentCfg.trevosPicks).sort((a, b) => a - b);
                 }
 
-                renderGrid(selected);
-                renderGameXray(selected);
+                const lastSelected = generatedRandoms[generatedRandoms.length - 1];
+                renderGrid(lastSelected);
+                renderGameXray(lastSelected);
                 renderExtraArea(drawnTrevos, drawnTeam);
 
-                const auditResult = auditGameFrequency(selected, drawnTrevos);
-                saveToHistory(`${currentCfg.name} (Aleatório)`, currentCfg.id, selected, auditResult, drawnTeam, drawnTrevos, false);
+                const suffix = closureCount > 1 ? `Aleatório • Lote ${closureCount}j` : 'Aleatório';
+                generatedRandoms.forEach(gameNums => {
+                    const auditResult = auditGameFrequency(gameNums, drawnTrevos);
+                    saveToHistory(`${currentCfg.name} (${suffix})`, currentCfg.id, gameNums, auditResult, drawnTeam, drawnTrevos, false);
+                });
 
                 updateCharts();
             }, 260);
@@ -1561,7 +1747,7 @@
                 date: new Date().toLocaleDateString('pt-BR') + ' ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
             };
             historyData.unshift(newItem);
-            if (historyData.length > 80) historyData.pop();
+            if (historyData.length > 100) historyData.pop();
             localStorage.setItem('volante_history', JSON.stringify(historyData));
             renderHistory();
         }
@@ -1582,6 +1768,8 @@
                 div.className = `p-3 rounded-2xl border shadow-2xs flex flex-col gap-1.5 ${
                     item.isMirror
                         ? 'bg-orange-500/10 border-orange-500/30'
+                        : item.lotteryKey === 'megavirada'
+                        ? 'bg-amber-500/10 border-amber-500/35'
                         : 'bg-slate-50/90 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-700/70'
                 }`;
 
@@ -1608,7 +1796,7 @@
 
                 div.innerHTML = `
                     <div class="flex justify-between items-center text-slate-400 text-[10px]">
-                        <span class="font-extrabold ${item.isMirror ? 'text-orange-800 dark:text-orange-300' : 'text-slate-800 dark:text-slate-100'}">${item.lottery}</span>
+                        <span class="font-extrabold ${item.isMirror ? 'text-orange-800 dark:text-orange-300' : item.lotteryKey === 'megavirada' ? 'text-amber-700 dark:text-amber-300' : 'text-slate-800 dark:text-slate-100'}">${item.lottery}</span>
                         <div class="flex items-center gap-2">
                             <span>${item.date}</span>
                             <button onclick="loadTicketToBoard('${item.id}')" class="text-indigo-600 dark:text-indigo-400 hover:opacity-75 font-bold cursor-pointer" title="Carregar no Volante e Raio-X">👁️</button>
@@ -1919,10 +2107,12 @@
 
         picksSelect.addEventListener('change', () => {
             updateSidebarStatsCard();
+            updateCombinatoricsBanner();
         });
 
         closureSelect.addEventListener('change', () => {
             updateKpiStrip();
+            updateCombinatoricsBanner();
         });
 
         resultFile.addEventListener('change', (e) => {
