@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Volante Digital Pro V8 — Especial Mega da Virada & Combinatorial Studio</title>
+    <title>Volante Digital Pro V9 — Quantitative Lottery & Combinatorial Studio</title>
     <!-- Tailwind CSS v4 -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script>
@@ -42,43 +42,139 @@
         }
         .animate-spinning-ball { animation: spin-fast 0.24s linear infinite; }
 
-        /* Tema & Animações Festas de Fim de Ano (Mega da Virada) */
-        @keyframes garland-pulse {
-            0%, 100% { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45), 0 10px 28px -6px rgba(217, 119, 6, 0.28); }
-            50% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.55), 0 14px 34px -6px rgba(220, 38, 38, 0.28); }
+        /* Destaque em VERMELHO para dezenas repetidas do último concurso */
+        .repeated-last-draw-ball {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%) !important;
+            color: #ffffff !important;
+            border-color: #fecaca !important;
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.45), 0 6px 14px -2px rgba(220, 38, 38, 0.5) !important;
         }
+
+        /* =========================================================
+           DECORAÇÃO & ANIMAÇÕES DE FESTAS DE FINAL DE ANO (JANELA COMPLETA)
+           ========================================================= */
+        @keyframes virada-gold-pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 1.5px rgba(251, 191, 36, 0.45), 0 10px 30px -6px rgba(217, 119, 6, 0.28);
+                border-color: rgba(245, 158, 11, 0.72);
+            }
+            50% {
+                box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.65), 0 14px 38px -4px rgba(234, 179, 8, 0.45);
+                border-color: rgba(253, 224, 71, 0.95);
+            }
+        }
+
+        @keyframes virada-shimmer-sweep {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes virada-ball-celebrate {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+                box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.75), 0 0 14px rgba(245, 158, 11, 0.75);
+            }
+            25% {
+                transform: scale(1.09) rotate(-4deg);
+                box-shadow: 0 0 0 3px rgba(254, 240, 138, 0.95), 0 0 22px rgba(251, 191, 36, 0.95);
+            }
+            75% {
+                transform: scale(1.09) rotate(4deg);
+                box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.95), 0 0 22px rgba(16, 185, 129, 0.75);
+            }
+        }
+
+        @keyframes virada-twinkle {
+            0%, 100% { opacity: 0.35; transform: scale(0.82); }
+            50% { opacity: 1; transform: scale(1.26); }
+        }
+
+        @keyframes virada-star-drift {
+            0% { background-position: 0% 0%, 100% 0%, 50% 50%; }
+            50% { background-position: 10% 8%, 90% 12%, 52% 48%; }
+            100% { background-position: 0% 0%, 100% 0%, 50% 50%; }
+        }
+
+        /* Fundo da janela inteira no modo Mega da Virada */
+        html.virada-theme-active body {
+            background: radial-gradient(circle at 12% 10%, rgba(251, 191, 36, 0.24), transparent 42%),
+                        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.18), transparent 44%),
+                        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.18), transparent 52%),
+                        linear-gradient(180deg, #fffbeb 0%, #fef3c7 48%, #fffbeb 100%) !important;
+            animation: virada-star-drift 14s ease-in-out infinite;
+        }
+        html.dark.virada-theme-active body {
+            background: radial-gradient(circle at 12% 10%, rgba(251, 191, 36, 0.22), transparent 44%),
+                        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.18), transparent 44%),
+                        radial-gradient(circle at 50% 85%, rgba(217, 119, 6, 0.20), transparent 54%),
+                        linear-gradient(180deg, #090b10 0%, #16120b 50%, #090b10 100%) !important;
+            animation: virada-star-drift 14s ease-in-out infinite;
+        }
+
+        /* Cabeçalho e rodapé com acabamento dourado festivo em toda a janela */
+        html.virada-theme-active header,
+        html.virada-theme-active footer {
+            border-color: rgba(245, 158, 11, 0.58) !important;
+            background: rgba(255, 251, 235, 0.90) !important;
+            box-shadow: 0 4px 24px -6px rgba(217, 119, 6, 0.25) !important;
+        }
+        html.dark.virada-theme-active header,
+        html.dark.virada-theme-active footer {
+            border-color: rgba(251, 191, 36, 0.48) !important;
+            background: rgba(18, 15, 10, 0.90) !important;
+            box-shadow: 0 4px 28px -6px rgba(245, 158, 11, 0.32) !important;
+        }
+
+        /* Todos os painéis, KPIs e cartões da janela ganham moldura festiva dourada */
+        html.virada-theme-active main .rounded-3xl,
+        html.virada-theme-active section .rounded-2xl {
+            border-color: rgba(245, 158, 11, 0.58) !important;
+            box-shadow: 0 8px 26px -8px rgba(217, 119, 6, 0.24) !important;
+        }
+        html.dark.virada-theme-active main .rounded-3xl,
+        html.dark.virada-theme-active section .rounded-2xl {
+            border-color: rgba(251, 191, 36, 0.45) !important;
+            box-shadow: 0 8px 28px -8px rgba(245, 158, 11, 0.26) !important;
+        }
+
         .virada-festive-card {
-            animation: garland-pulse 3.2s ease-in-out infinite;
-            border-color: rgba(245, 158, 11, 0.65) !important;
+            background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.18), transparent 45%),
+                        radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.15), transparent 48%),
+                        linear-gradient(145deg, rgba(255, 251, 235, 0.96), rgba(254, 243, 199, 0.92)) !important;
+            animation: virada-gold-pulse 2.6s ease-in-out infinite;
+        }
+        html.dark .virada-festive-card {
+            background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.22), transparent 45%),
+                        radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.18), transparent 48%),
+                        linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 27, 24, 0.94)) !important;
         }
 
-        @keyframes festive-shimmer {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        .virada-banner-bg {
-            background: linear-gradient(120deg, #78350f, #b45309, #065f46, #991b1b, #b45309);
-            background-size: 300% 300%;
-            animation: festive-shimmer 7s ease infinite;
+        .virada-shimmer-banner {
+            background: linear-gradient(110deg, rgba(245, 158, 11, 0.24) 15%, rgba(253, 224, 71, 0.52) 35%, rgba(16, 185, 129, 0.26) 55%, rgba(245, 158, 11, 0.24) 85%);
+            background-size: 200% auto;
+            animation: virada-shimmer-sweep 3.2s linear infinite;
         }
 
-        @keyframes gold-sparkle {
-            0%, 100% { transform: scale(1); filter: brightness(1); }
-            50% { transform: scale(1.08); filter: brightness(1.18); }
-        }
         .virada-ball-festive {
-            animation: gold-sparkle 1.8s ease-in-out infinite;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 52%, #b45309 100%) !important;
+            color: #ffffff !important;
+            border-color: #fef08a !important;
+            animation: virada-ball-celebrate 1.9s ease-in-out infinite !important;
         }
 
-        @keyframes float-confetti {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0.85; }
-            50% { transform: translateY(-4px) rotate(12deg); opacity: 1; }
-            100% { transform: translateY(0) rotate(0deg); opacity: 0.85; }
-        }
-        .confetti-icon {
+        .virada-light-dot {
             display: inline-block;
-            animation: float-confetti 2.2s ease-in-out infinite;
+            width: 9px;
+            height: 9px;
+            border-radius: 9999px;
+            animation: virada-twinkle 1.3s ease-in-out infinite;
+        }
+        .virada-light-dot:nth-child(3n+1) { background: #facc15; box-shadow: 0 0 10px #facc15; animation-delay: 0s; }
+        .virada-light-dot:nth-child(3n+2) { background: #10b981; box-shadow: 0 0 10px #10b981; animation-delay: 0.4s; }
+        .virada-light-dot:nth-child(3n+3) { background: #f43f5e; box-shadow: 0 0 10px #f43f5e; animation-delay: 0.8s; }
+
+        .glass-card {
+            backdrop-filter: blur(12px);
         }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -88,6 +184,9 @@
     </style>
 </head>
 <body class="text-slate-800 dark:text-slate-100 min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-white font-sans antialiased">
+
+    <!-- Canvas Global de Fogos de Artifício & Confetes de Réveillon (Janela Inteira) -->
+    <canvas id="viradaFireworksCanvas" class="hidden pointer-events-none fixed inset-0 w-screen h-screen z-40"></canvas>
 
     <!-- Topbar SaaS Executivo -->
     <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/90 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl px-4 sm:px-6 py-3.5 shadow-2xs">
@@ -100,9 +199,9 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <h1 class="text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white">Volante Digital</h1>
-                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-gradient-to-r from-emerald-500/15 to-amber-500/20 text-emerald-700 dark:text-amber-300 border border-amber-500/30 font-extrabold uppercase tracking-wider">Pro V8 • Virada</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-gradient-to-r from-emerald-500/15 to-indigo-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 font-extrabold uppercase tracking-wider">Pro V9</span>
                         </div>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Engine combinatória com lotes de até 20 jogos, cotas estatísticas e telemetria</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Engine combinatória, telemetria online em tempo real e destaque de repetidas</p>
                     </div>
                 </div>
 
@@ -138,35 +237,24 @@
     </header>
 
     <!-- Barra de Seleção de Modalidades -->
-    <div class="border-b border-slate-200/80 dark:border-slate-800/90 bg-white/60 dark:bg-slate-900/60 backdrop-blur-md px-4 sm:px-6 py-2.5 overflow-x-auto">
+    <div class="border-b border-slate-200/80 dark:border-slate-800/90 bg-white/60 dark:bg-slate-900/60 backdrop-blur-md px-4 sm:px-6 py-2.5 overflow-x-auto relative z-30">
         <div class="max-w-[1400px] mx-auto flex items-center gap-1.5" id="lotteryTabsContainer"></div>
     </div>
 
-    <!-- Banner Especial Festas de Fim de Ano (Mega da Virada) -->
-    <div id="viradaFestiveBanner" class="hidden max-w-[1400px] w-full mx-auto px-4 sm:px-6 pt-4">
-        <div class="virada-banner-bg text-white rounded-3xl p-4 sm:p-5 shadow-lg border border-amber-300/50 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-            <div class="flex items-start sm:items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-md border border-amber-200/40 flex items-center justify-center text-2xl shrink-0">
-                    <span class="confetti-icon">🥂</span>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <span class="text-xs sm:text-sm font-black uppercase tracking-wider text-amber-200">✨ Concurso Especial • Mega da Virada ✨</span>
-                        <span class="text-[10px] font-extrabold bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full uppercase">Não Acumula</span>
-                    </div>
-                    <p class="text-[11px] sm:text-xs text-amber-50/95 mt-1">
-                        Celebração de Fim de Ano: selecione até <strong>20 jogos de uma única vez</strong> no desdobramento, com rateio especial (90% Sena • 5% Quina • 5% Quadra).
-                    </p>
-                </div>
-            </div>
-            <button id="viradaQuick20Btn" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl shadow-md transition cursor-pointer whitespace-nowrap shrink-0">
-                🎆 Ativar Lote 20 Jogos
-            </button>
-        </div>
+    <!-- Cordão de Luzes Festivas Global (Toda a largura da janela na Mega da Virada) -->
+    <div id="viradaGlobalGarland" class="hidden w-full bg-gradient-to-r from-amber-500/15 via-yellow-400/20 to-emerald-500/15 border-b border-amber-400/45 py-2 px-4 justify-around items-center relative z-30">
+        <span class="virada-light-dot"></span><span class="virada-light-dot"></span><span class="virada-light-dot"></span>
+        <span class="virada-light-dot"></span><span class="virada-light-dot"></span><span class="virada-light-dot"></span>
+        <span class="virada-light-dot"></span><span class="virada-light-dot"></span><span class="virada-light-dot"></span>
+        <span class="virada-light-dot"></span><span class="virada-light-dot"></span><span class="virada-light-dot"></span>
+        <span class="virada-light-dot"></span><span class="virada-light-dot"></span><span class="virada-light-dot"></span>
+        <span class="virada-light-dot"></span><span class="virada-light-dot"></span><span class="virada-light-dot"></span>
+        <span class="virada-light-dot"></span><span class="virada-light-dot"></span><span class="virada-light-dot"></span>
+        <span class="virada-light-dot"></span><span class="virada-light-dot"></span><span class="virada-light-dot"></span>
     </div>
 
     <!-- Faixa de KPIs Executivos da Modalidade Ativa -->
-    <section class="max-w-[1400px] w-full mx-auto px-4 sm:px-6 pt-4">
+    <section class="max-w-[1400px] w-full mx-auto px-4 sm:px-6 pt-5">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
             <div class="bg-white/90 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-2xs flex items-center justify-between">
                 <div>
@@ -191,7 +279,7 @@
             </div>
             <div class="bg-white/90 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-2xs flex items-center justify-between">
                 <div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Cobertura do Lote</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Cobertura do Fechamento</span>
                     <div id="kpiClosureCoverage" class="text-base font-black text-slate-900 dark:text-white mt-0.5">Simples (1x)</div>
                 </div>
                 <span class="w-9 h-9 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center text-sm font-bold">🧩</span>
@@ -213,15 +301,13 @@
                             <select id="picksSelect" class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500 mt-1 cursor-pointer"></select>
                         </div>
                         <div class="flex flex-col">
-                            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Fechamento / Lote (Até 20)</label>
+                            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Fechamento / Desdobramento</label>
                             <select id="closureSelect" class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500 mt-1 cursor-pointer">
                                 <option value="1">Jogo Simples (1 bilhete)</option>
                                 <option value="3">Fechamento Cobertura (3 bilhetes)</option>
                                 <option value="5">Fechamento Cobertura (5 bilhetes)</option>
                                 <option value="8">Fechamento Expandido (8 bilhetes)</option>
                                 <option value="10">Fechamento Matriz (10 bilhetes)</option>
-                                <option value="15">Lote Combinatório (15 bilhetes)</option>
-                                <option value="20">Pacote Máximo (20 bilhetes)</option>
                             </select>
                         </div>
                     </div>
@@ -231,7 +317,7 @@
                             <span>✨</span>
                             <span>Gerar Jogo(s)</span>
                         </button>
-                        <button id="randomGameBtn" class="px-4 py-3 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-extrabold rounded-xl text-xs uppercase tracking-wider transition shadow-md shadow-amber-600/20 flex items-center gap-1.5 cursor-pointer" title="Gerar Jogo(s) Aleatório(s) com Filtros Customizados">
+                        <button id="randomGameBtn" class="px-4 py-3 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-extrabold rounded-xl text-xs uppercase tracking-wider transition shadow-md shadow-amber-600/20 flex items-center gap-1.5 cursor-pointer" title="Gerar Jogo Aleatório com Filtros Customizados">
                             <span>🎲</span>
                             <span>Aleatório</span>
                         </button>
@@ -241,14 +327,14 @@
                     </div>
                 </div>
 
-                <!-- Faixa de Probabilidade Combinatória & Custo Estimado do Lote -->
-                <div class="bg-slate-50/90 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div class="flex items-center gap-2">
-                        <span class="font-bold text-slate-600 dark:text-slate-300">📐 Probabilidade Prêmio Máximo (1 bilhete):</span>
-                        <span id="combOddsBadge" class="font-extrabold text-indigo-600 dark:text-indigo-400 font-mono">1 em 50.063.860</span>
+                <!-- Faixa de Probabilidade Combinatória & Custo Estimado -->
+                <div class="bg-slate-50/90 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">📐 Probabilidade Prêmio Principal:</span>
+                        <span id="combOddsBadge" class="font-mono font-black text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-lg border border-indigo-500/20">1 em 50.063.860</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span id="batchCostBadge" class="font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 rounded-lg font-mono">Custo lote (1j): R$ 6,00</span>
+                        <span id="batchCostBadge" class="font-mono font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-200/80 dark:border-slate-700/80 text-[11px]">Custo lote (1j): R$ 6,00</span>
                     </div>
                 </div>
 
@@ -335,7 +421,39 @@
             </div>
 
             <!-- Cartela / Volante Interativo -->
-            <div id="cartelaCardContainer" class="bg-white/90 dark:bg-slate-900/85 rounded-3xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 flex flex-col items-center relative overflow-hidden transition-all">
+            <div id="cartelaMainContainer" class="bg-white/90 dark:bg-slate-900/85 rounded-3xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 flex flex-col items-center relative overflow-hidden transition-all duration-300">
+                <!-- Cordão de Luzes Festivas de Final de Ano -->
+                <div id="viradaGarlandLights" class="hidden w-full justify-between items-center px-3 pb-3 mb-2 border-b border-amber-400/30 relative z-20">
+                    <span class="virada-light-dot"></span><span class="virada-light-dot"></span><span class="virada-light-dot"></span>
+                    <span class="virada-light-dot"></span><span class="virada-light-dot"></span><span class="virada-light-dot"></span>
+                    <span class="virada-light-dot"></span><span class="virada-light-dot"></span><span class="virada-light-dot"></span>
+                    <span class="virada-light-dot"></span><span class="virada-light-dot"></span><span class="virada-light-dot"></span>
+                    <span class="virada-light-dot"></span><span class="virada-light-dot"></span><span class="virada-light-dot"></span>
+                    <span class="virada-light-dot"></span><span class="virada-light-dot"></span><span class="virada-light-dot"></span>
+                </div>
+
+                <!-- Banner Especial Mega da Virada -->
+                <div id="viradaFestiveBanner" class="hidden w-full mb-4 virada-shimmer-banner border border-amber-400/60 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs relative z-20 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-600 text-slate-950 flex items-center justify-center text-lg shadow-md animate-bounce">
+                            🥂
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="font-black text-amber-900 dark:text-amber-200 uppercase tracking-wider text-xs">🎆 Celebração Especial Mega da Virada 🎄</span>
+                                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-600 text-white shadow-2xs">Não Acumula!</span>
+                            </div>
+                            <p class="text-[11px] font-medium text-amber-950/85 dark:text-amber-100/85 mt-0.5">✨ Clima de Réveillon ativo • Fogos de artifício, chuva dourada e destaque festivo nas dezenas</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="triggerViradaBurstBtn" type="button" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black text-[10px] uppercase tracking-wider shadow-sm cursor-pointer transition flex items-center gap-1">
+                            <span>🎇</span>
+                            <span>Soltar Fogos</span>
+                        </button>
+                    </div>
+                </div>
+
                 <div class="w-full flex flex-wrap justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3.5 mb-4 gap-2">
                     <div>
                         <h3 id="cartelaTitle" class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wide">Mega-Sena</h3>
@@ -364,6 +482,7 @@
 
                 <!-- Legenda de Cores do Jogo Gerado -->
                 <div id="gameLegend" class="w-full mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-center gap-4 text-[11px] font-medium text-slate-600 dark:text-slate-400 hidden">
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-red-600 ring-2 ring-red-300 inline-block"></span> <strong class="text-red-600 dark:text-red-400">Repetida Últ. Concurso</strong></div>
                     <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span> Mais Sorteadas</div>
                     <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> Menos Sorteadas</div>
                     <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-indigo-600 inline-block"></span> Atrasadas</div>
@@ -374,7 +493,7 @@
                 <div id="extraArea" class="w-full mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 hidden"></div>
             </div>
 
-            <!-- Dashboard Analítico Avançado -->
+            <!-- Dashboard Analítico Avançado & Telemetria Online -->
             <div class="bg-white/90 dark:bg-slate-900/85 rounded-3xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 flex flex-col gap-5">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-100 dark:border-slate-800 pb-3.5 gap-2">
                     <div>
@@ -383,13 +502,54 @@
                         </h3>
                         <p id="demoSubInfo" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">180 concursos analisados (Ordem: mais antigo no topo, mais recente na base)</p>
                     </div>
-                    <span class="bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 font-bold text-[10px] px-2.5 py-1 rounded-full uppercase">Motor Analítico V8</span>
+                    <span class="bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 font-bold text-[10px] px-2.5 py-1 rounded-full uppercase">Motor Analítico V9</span>
                 </div>
 
-                <!-- Card Destaque: Último Resultado -->
+                <!-- Pequena Janela Parte da Telemetria: Consulta na Internet do Último Resultado e Valor Acumulado -->
+                <div id="onlineResultTelemetryBox" class="bg-gradient-to-br from-indigo-50/90 via-slate-50/95 to-emerald-50/70 dark:from-slate-800/90 dark:via-slate-800/80 dark:to-slate-900/90 border border-indigo-200/80 dark:border-indigo-500/30 rounded-2xl p-4 flex flex-col gap-3 shadow-2xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
+                                🌐 Telemetria Online: Último Resultado & Acumulado
+                            </span>
+                            <span id="onlineStatusBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Pronto</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 cursor-pointer bg-white/80 dark:bg-slate-900/80 px-2.5 py-1.5 rounded-xl border border-slate-200/80 dark:border-slate-700" title="Busca automaticamente na internet ao abrir ou trocar de loteria">
+                                <input type="checkbox" id="autoFetchOnlineCheck" checked class="accent-indigo-600 rounded">
+                                <span>Auto-buscar</span>
+                            </label>
+                            <button id="fetchOnlineResultBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px] transition cursor-pointer flex items-center gap-1.5 shadow-xs">
+                                <span>🔄</span>
+                                <span>Buscar na Internet</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="onlineResultDetails" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                        <div class="bg-white dark:bg-slate-900 px-3.5 py-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
+                            <span class="text-[9px] uppercase font-bold text-slate-400 block">Último Concurso / Data</span>
+                            <span id="onlineContestInfo" class="font-extrabold text-slate-800 dark:text-slate-100">Consultando...</span>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 px-3.5 py-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
+                            <span class="text-[9px] uppercase font-bold text-slate-400 block">Valor Acumulado / Estimado</span>
+                            <span id="onlineAccumulatedValue" class="font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">--</span>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 px-3.5 py-2.5 rounded-xl border border-rose-200/80 dark:border-rose-500/30">
+                            <span class="text-[9px] uppercase font-bold text-rose-500 dark:text-rose-400 block">Repetidas no Jogo (Vermelho)</span>
+                            <span id="onlineRepeatedCount" class="font-extrabold text-rose-600 dark:text-rose-400">0 dezena(s)</span>
+                        </div>
+                    </div>
+
+                    <div id="onlineDrawnNumbersStrip" class="flex flex-wrap gap-1.5 items-center text-[11px] text-slate-600 dark:text-slate-300 bg-white/75 dark:bg-slate-900/75 px-3 py-2 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+                        <span class="italic">Buscando dezenas do último concurso na internet...</span>
+                    </div>
+                </div>
+
+                <!-- Card Destaque: Último Resultado Base -->
                 <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-white p-4 rounded-2xl border border-slate-700/60 shadow-xs flex flex-col gap-2.5">
                     <div class="flex justify-between items-center text-xs text-slate-300">
-                        <span id="lastDrawTitle" class="font-extrabold uppercase tracking-wider text-emerald-400">Último Concurso Oficial</span>
+                        <span id="lastDrawTitle" class="font-extrabold uppercase tracking-wider text-emerald-400">Último Concurso Oficial (Base Ativa)</span>
                         <span id="lastDrawNumber" class="font-mono bg-white/10 px-2.5 py-0.5 rounded-lg text-[11px]">Concurso --</span>
                     </div>
                     <div id="lastDrawBalls" class="flex flex-wrap gap-2 py-0.5 font-mono font-bold text-xs">
@@ -508,14 +668,14 @@
             </div>
 
             <!-- Histórico & Bilhetes Salvos -->
-            <div class="bg-white/90 dark:bg-slate-900/85 rounded-3xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col h-[420px]">
+            <div class="bg-white/90 dark:bg-slate-900/85 rounded-3xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col h-[440px]">
                 <div class="flex justify-between items-center mb-3 pb-2.5 border-b border-slate-100 dark:border-slate-800 gap-2">
                     <div class="flex items-center gap-2">
                         <h3 class="font-black text-slate-900 dark:text-white text-xs uppercase tracking-wider">🎟️ Jogos & Bilhetes</h3>
                         <span id="historyCountBadge" class="text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full">0</span>
                     </div>
-                    <div class="flex items-center gap-2.5">
-                        <button id="copyAllCurrentBtn" class="text-[11px] text-indigo-600 dark:text-indigo-400 hover:opacity-75 font-bold cursor-pointer" title="Copiar últimos jogos da modalidade ativa">📋 Copiar Lote</button>
+                    <div class="flex items-center gap-2">
+                        <button id="copyAllCurrentBtn" class="text-[11px] text-indigo-600 dark:text-indigo-400 hover:opacity-75 font-bold cursor-pointer" title="Copiar jogos da modalidade atual">Copiar</button>
                         <button id="clearHistoryBtn" class="text-[11px] text-rose-600 hover:text-rose-500 font-bold cursor-pointer">Apagar</button>
                     </div>
                 </div>
@@ -528,10 +688,10 @@
 
     <!-- Rodapé -->
     <footer class="border-t border-slate-200/80 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 backdrop-blur-md py-4 text-center text-xs text-slate-500 dark:text-slate-400 mt-6 font-medium">
-        Volante Digital Pro V8 &bull; Especial Mega da Virada (Lotes até 20 Jogos), Cotas Combinatórias & Telemetria Estatística
+        Volante Digital Pro V9 &bull; Telemetria Online em Tempo Real, Destaque de Repetidas & Engenharia Combinatória
     </footer>
 
-    <!-- Lógica JavaScript V8 (Corrigida & Completa) -->
+    <!-- Lógica JavaScript V9 -->
     <script>
         const timemaniaTeams = [
             "ABC/RN", "Águia de Marabá/PA", "Altos/PI", "Amazonas/FC", "América/MG", "América/RN", "América/SP", 
@@ -553,7 +713,7 @@
             { id: 'timemania', name: 'Timemania', min: 1, max: 80, cols: 10, defaultPicks: 10, pickMax: 10, hasTeam: true, accent: '#d97706', unitPrice: 3.5, tiers: {3: '3 Acertos', 4: '4 Acertos', 5: '5 Acertos', 6: '6 Acertos', 7: '7 Acertos'} },
             { id: 'duplasena', name: 'Dupla Sena', min: 1, max: 50, cols: 10, defaultPicks: 6, pickMax: 15, accent: '#dc2626', unitPrice: 3.0, tiers: {4: 'Quadra', 5: 'Quina', 6: 'Sena'} },
             { id: 'diadesorte', name: 'Dia de Sorte', min: 1, max: 31, cols: 10, defaultPicks: 7, pickMax: 15, accent: '#0284c7', unitPrice: 2.5, tiers: {4: '4 Acertos', 5: '5 Acertos', 6: '6 Acertos', 7: '7 Acertos'} },
-            { id: 'supersete', name: 'Super Sete', min: 0, max: 9, cols: 10, defaultPicks: 7, pickMax: 7, accent: '#0d9488', unitPrice: 2.5, tiers: {3: '3 Acertos', 4: '4 Acertos', 5: '5 Acertos', 6: '6 Acertos', 7: '7 Acertos'} },
+            { id: 'supersete', name: 'Super Sete', min: 0, max: 9, cols: 10, defaultPicks: 7, pickMax: 7, accent: '#0d9488', unitPrice: 3.0, tiers: {3: '3 Acertos', 4: '4 Acertos', 5: '5 Acertos', 6: '6 Acertos', 7: '7 Acertos'} },
             { id: 'maismilionaria', name: '+Milionária', min: 1, max: 50, cols: 10, defaultPicks: 6, pickMax: 12, hasTrevos: true, trevosMin: 1, trevosMax: 6, trevosPicks: 2, accent: '#4338ca', unitPrice: 6.0, tiers: {4: 'Quadra', 5: 'Quina', 6: 'Prêmio'} },
             { id: 'loteca', name: 'Loteca', min: 1, max: 14, cols: 7, defaultPicks: 14, pickMax: 14, accent: '#b45309', unitPrice: 4.0, tiers: {13: '13 Acertos', 14: '14 Acertos'} }
         ];
@@ -569,11 +729,13 @@
         let currentCfg = lotteries[0];
         let historyData = JSON.parse(localStorage.getItem('volante_history')) || [];
         let historicalDraws = [];
+        let hasCustomSpreadsheet = false;
         let globalFrequencyMap = {};
         let recentFrequencyMap = {};
         let delayMap = {};
         let cachedWeights = {};
         let lastDisplayedGame = null;
+        let latestOnlineDrawByLottery = {};
 
         let historicalStats = {
             sumMin: 0,
@@ -602,7 +764,6 @@
         const lotteryTabsContainer = document.getElementById('lotteryTabsContainer');
         const headerIconBox = document.getElementById('headerIconBox');
         const dataSourceLabel = document.getElementById('dataSourceLabel');
-        const cartelaCardContainer = document.getElementById('cartelaCardContainer');
         const cartelaTitle = document.getElementById('cartelaTitle');
         const cartelaSubtitle = document.getElementById('cartelaSubtitle');
         const numbersGrid = document.getElementById('numbersGrid');
@@ -662,10 +823,18 @@
         const randSumMin = document.getElementById('randSumMin');
         const randSumMax = document.getElementById('randSumMax');
         const viradaFestiveBanner = document.getElementById('viradaFestiveBanner');
-        const viradaQuick20Btn = document.getElementById('viradaQuick20Btn');
         const combOddsBadge = document.getElementById('combOddsBadge');
         const batchCostBadge = document.getElementById('batchCostBadge');
         const copyAllCurrentBtn = document.getElementById('copyAllCurrentBtn');
+
+        // Telemetria Online Refs
+        const fetchOnlineResultBtn = document.getElementById('fetchOnlineResultBtn');
+        const autoFetchOnlineCheck = document.getElementById('autoFetchOnlineCheck');
+        const onlineStatusBadge = document.getElementById('onlineStatusBadge');
+        const onlineContestInfo = document.getElementById('onlineContestInfo');
+        const onlineAccumulatedValue = document.getElementById('onlineAccumulatedValue');
+        const onlineRepeatedCount = document.getElementById('onlineRepeatedCount');
+        const onlineDrawnNumbersStrip = document.getElementById('onlineDrawnNumbersStrip');
 
         // Tema Claro / Escuro persistente
         function initTheme() {
@@ -696,13 +865,6 @@
         document.getElementById('themeToggleBtnMobile').onclick = toggleTheme;
         exportPdfBtn.onclick = () => window.print();
 
-        viradaQuick20Btn.onclick = () => {
-            closureSelect.value = '20';
-            updateKpiStrip();
-            updateCombinatoricsBanner();
-            generateGame();
-        };
-
         function combinationsCount(n, k) {
             if (k < 0 || k > n) return 0;
             if (k === 0 || k === n) return 1;
@@ -716,9 +878,6 @@
 
         function getUnitPriceForCfg(cfg, picks) {
             const base = cfg.unitPrice || 3.5;
-            if (cfg.id === 'lotofacil' && picks > 15) {
-                return base * combinationsCount(picks, 15);
-            }
             const mult = combinationsCount(picks, cfg.defaultPicks);
             return base * Math.max(1, mult);
         }
@@ -730,9 +889,6 @@
 
             if (currentCfg.id === 'supersete') {
                 const odds = Math.pow(10, picks);
-                combOddsBadge.textContent = `1 em ${odds.toLocaleString('pt-BR')}`;
-            } else if (currentCfg.id === 'loteca') {
-                const odds = Math.pow(3, picks);
                 combOddsBadge.textContent = `1 em ${odds.toLocaleString('pt-BR')}`;
             } else {
                 const totalComb = combinationsCount(totalPool, currentCfg.defaultPicks);
@@ -768,6 +924,190 @@
                 });
             }
         };
+
+        // Referência oficial do último concurso (prioriza resultado online, senão base histórica)
+        function getReferenceLastDrawNumbers(cfg = currentCfg) {
+            const onlineObj = latestOnlineDrawByLottery[cfg.id];
+            if (onlineObj && Array.isArray(onlineObj.numeros) && onlineObj.numeros.length > 0) {
+                return onlineObj.numeros;
+            }
+            if (cfg.id === currentCfg.id && historicalDraws && historicalDraws.length > 0) {
+                return historicalDraws[historicalDraws.length - 1].numeros || [];
+            }
+            return [];
+        }
+
+        function updateRepeatedCounterBadge(selectedNums = []) {
+            const refSet = new Set(getReferenceLastDrawNumbers().map(n => parseInt(n)));
+            if (!selectedNums || selectedNums.length === 0 || refSet.size === 0) {
+                onlineRepeatedCount.textContent = '0 dezena(s)';
+                return;
+            }
+            const repeatedList = selectedNums.filter(n => refSet.has(parseInt(n)));
+            if (repeatedList.length > 0) {
+                const labels = repeatedList.map(n => formatBallLabel(n, currentCfg)).join(', ');
+                onlineRepeatedCount.textContent = `${repeatedList.length} repetida(s): ${labels}`;
+            } else {
+                onlineRepeatedCount.textContent = '0 repetida(s)';
+            }
+        }
+
+        function mapLotteryToApiSlug(lotteryId) {
+            if (lotteryId === 'megavirada') return 'megasena';
+            return lotteryId;
+        }
+
+        function formatCurrencyBRL(value) {
+            if (typeof value === 'number' && !isNaN(value)) {
+                return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            }
+            if (typeof value === 'string' && value.trim()) {
+                return value.trim();
+            }
+            return 'Não informado';
+        }
+
+        function renderOnlineTelemetryBox() {
+            const info = latestOnlineDrawByLottery[currentCfg.id];
+            if (!info) {
+                onlineContestInfo.textContent = 'Aguardando consulta...';
+                onlineAccumulatedValue.textContent = '--';
+                onlineDrawnNumbersStrip.innerHTML = `<span class="italic">Clique em "Buscar na Internet" para consultar o último resultado oficial e o valor acumulado.</span>`;
+                updateRepeatedCounterBadge(lastDisplayedGame || []);
+                return;
+            }
+
+            onlineContestInfo.textContent = `Conc. ${info.concurso || '--'}${info.data ? ' • ' + info.data : ''}`;
+            onlineAccumulatedValue.textContent = formatCurrencyBRL(info.valorAcumulado);
+            if (info.acumulado === false && currentCfg.isFestive) {
+                onlineAccumulatedValue.textContent += ' (Especial Virada)';
+            }
+
+            const ballsHtml = (info.numeros || []).map(n =>
+                `<span class="w-6 h-6 rounded-full bg-red-600 text-white font-bold text-[10px] flex items-center justify-center shadow-2xs" title="Dezena do último concurso (aparece em vermelho se repetir na geração)">${formatBallLabel(n, currentCfg)}</span>`
+            ).join('');
+
+            onlineDrawnNumbersStrip.innerHTML = `
+                <span class="font-bold text-slate-700 dark:text-slate-200 mr-1">Dezenas do último concurso:</span>
+                ${ballsHtml || '<span class="italic">Sem dezenas</span>'}
+            `;
+            updateRepeatedCounterBadge(lastDisplayedGame || []);
+        }
+
+        async function fetchLatestLotteryFromInternet() {
+            const targetLotteryId = currentCfg.id;
+            const targetCfg = currentCfg;
+            const slug = mapLotteryToApiSlug(targetLotteryId);
+
+            if (targetLotteryId === 'loteca') {
+                const fallbackLast = historicalDraws.length > 0 ? historicalDraws[historicalDraws.length - 1] : null;
+                if (fallbackLast) {
+                    latestOnlineDrawByLottery[targetLotteryId] = {
+                        concurso: fallbackLast.concurso,
+                        data: 'Base local',
+                        numeros: fallbackLast.numeros,
+                        valorAcumulado: 'Consulte caixa.gov.br',
+                        acumulado: true
+                    };
+                }
+                if (currentCfg.id === targetLotteryId) {
+                    renderOnlineTelemetryBox();
+                    onlineStatusBadge.textContent = 'Base local';
+                    onlineStatusBadge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-500/20 text-slate-600 dark:text-slate-300';
+                }
+                return;
+            }
+
+            onlineStatusBadge.textContent = 'Buscando na internet...';
+            onlineStatusBadge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300';
+
+            const endpoints = [
+                `https://api.guidi.dev.br/loteria/${slug}/ultimo`,
+                `https://loteriascaixa-api.herokuapp.com/api/${slug}/latest`,
+                `https://servicebus2.caixa.gov.br/portaldeloterias/api/${slug}`
+            ];
+
+            for (const url of endpoints) {
+                try {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 7000);
+                    const resp = await fetch(url, { signal: controller.signal });
+                    clearTimeout(timer);
+                    if (!resp.ok) continue;
+                    const data = await resp.json();
+
+                    let nums = [];
+                    if (Array.isArray(data.listaDezenas)) {
+                        nums = data.listaDezenas.map(x => parseInt(x, 10)).filter(n => !isNaN(n));
+                    } else if (Array.isArray(data.dezenas)) {
+                        nums = data.dezenas.map(x => parseInt(x, 10)).filter(n => !isNaN(n));
+                    }
+
+                    let trevos = [];
+                    if (Array.isArray(data.trevosSorteados)) {
+                        trevos = data.trevosSorteados.map(x => parseInt(x, 10)).filter(n => !isNaN(n));
+                    }
+
+                    if (nums.length > 0) {
+                        const rawAccumulated = data.valorEstimadoProximoConcurso ?? data.valorAcumuladoProximoConcurso ?? data.valorAcumulado ?? data.acumuladoProximoConcurso ?? null;
+                        const parsed = {
+                            concurso: data.numero || data.concurso || '--',
+                            data: data.dataApuracao || data.data || '',
+                            numeros: targetCfg.id === 'supersete' ? nums : nums.sort((a, b) => a - b),
+                            trevos: trevos.sort((a, b) => a - b),
+                            valorAcumulado: rawAccumulated,
+                            acumulado: Boolean(data.acumulado)
+                        };
+
+                        latestOnlineDrawByLottery[targetLotteryId] = parsed;
+
+                        if (currentCfg.id === targetLotteryId) {
+                            const existsIdx = historicalDraws.findIndex(d => String(d.concurso) === String(parsed.concurso));
+                            if (existsIdx >= 0) {
+                                historicalDraws[existsIdx] = { concurso: parsed.concurso, numeros: parsed.numeros, trevos: parsed.trevos };
+                            } else {
+                                historicalDraws.push({ concurso: parsed.concurso, numeros: parsed.numeros, trevos: parsed.trevos });
+                            }
+                            processAnalytics();
+                            renderDashboard();
+                            renderOnlineTelemetryBox();
+                            if (lastDisplayedGame) {
+                                renderGrid(lastDisplayedGame);
+                                renderGameXray(lastDisplayedGame);
+                            }
+                            renderHistory();
+                            updateCharts();
+
+                            dataSourceLabel.textContent = `${historicalDraws.length} conc. (online: #${parsed.concurso})`;
+                            onlineStatusBadge.textContent = 'Online Atualizado';
+                            onlineStatusBadge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300';
+                        }
+                        return;
+                    }
+                } catch (err) {
+                    // Tenta o próximo endpoint em caso de falha de rede ou CORS
+                }
+            }
+
+            if (currentCfg.id === targetLotteryId) {
+                const fallbackLast = historicalDraws.length > 0 ? historicalDraws[historicalDraws.length - 1] : null;
+                if (fallbackLast && !latestOnlineDrawByLottery[targetLotteryId]) {
+                    latestOnlineDrawByLottery[targetLotteryId] = {
+                        concurso: fallbackLast.concurso,
+                        data: 'Base local',
+                        numeros: fallbackLast.numeros,
+                        valorAcumulado: targetCfg.isFestive ? 'Edição Especial (Sem acúmulo)' : 'Indisponível offline (use Buscar)',
+                        acumulado: true
+                    };
+                }
+                renderOnlineTelemetryBox();
+                if (lastDisplayedGame) renderGrid(lastDisplayedGame);
+                onlineStatusBadge.textContent = 'Offline / Base Local';
+                onlineStatusBadge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-500/20 text-slate-600 dark:text-slate-300';
+            }
+        }
+
+        fetchOnlineResultBtn.onclick = fetchLatestLotteryFromInternet;
 
         // Gerador criptográfico sem viés
         function secureRandomInt(maxExclusive) {
@@ -939,7 +1279,7 @@
             }
 
             const closureVal = parseInt(closureSelect.value) || 1;
-            kpiClosureCoverage.textContent = closureVal === 1 ? 'Simples (1x)' : `Lote (${closureVal}j)`;
+            kpiClosureCoverage.textContent = closureVal === 1 ? 'Simples (1x)' : `Cobertura (${closureVal}j)`;
         }
 
         function updateSidebarStatsCard() {
@@ -961,17 +1301,11 @@
             lotteries.forEach(l => {
                 const btn = document.createElement('button');
                 const active = l.id === currentLotteryId;
-                let btnStyle = '';
-                if (active) {
-                    btnStyle = l.isFestive
-                        ? 'bg-gradient-to-r from-amber-500 via-orange-600 to-red-600 text-white shadow-md shadow-amber-500/30 ring-1 ring-amber-300'
-                        : 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20';
-                } else {
-                    btnStyle = l.isFestive
-                        ? 'bg-amber-500/15 dark:bg-amber-500/20 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 border border-amber-500/30'
-                        : 'bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300';
-                }
-                btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${btnStyle}`;
+                btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+                    active
+                        ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20'
+                        : 'bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
+                }`;
                 btn.textContent = l.name;
                 btn.onclick = () => {
                     currentLotteryId = l.id;
@@ -979,7 +1313,7 @@
                     pinnedNumbers = [];
                     excludedNumbers = [];
                     lastDisplayedGame = null;
-                    if (dataSourceLabel.textContent.includes('demonstração')) {
+                    if (!hasCustomSpreadsheet) {
                         historicalDraws = [];
                     }
                     renderTabs();
@@ -1011,6 +1345,7 @@
 
             if (historicalDraws.length === 0) {
                 generateDefaultDemoDraws();
+                dataSourceLabel.textContent = `${historicalDraws.length} concursos de demonstração`;
             } else {
                 processAnalytics();
             }
@@ -1019,12 +1354,21 @@
             renderGrid(lastDisplayedGame);
             renderExtraArea([]);
             renderDashboard();
+            renderOnlineTelemetryBox();
             updateCharts();
 
             viradaFestiveBanner.classList.toggle('hidden', !currentCfg.isFestive);
-            cartelaCardContainer.classList.toggle('virada-festive-card', Boolean(currentCfg.isFestive));
+            if (currentCfg.isFestive) {
+                startViradaCelebrationFX();
+            } else {
+                stopViradaCelebrationFX();
+            }
             updateCombinatoricsBanner();
             if (!lastDisplayedGame) gameXrayPanel.classList.add('hidden');
+
+            if (autoFetchOnlineCheck && autoFetchOnlineCheck.checked) {
+                fetchLatestLotteryFromInternet();
+            }
         }
 
         function updateBadgeCounters() {
@@ -1049,6 +1393,7 @@
             let hot10Set = new Set();
             let cold10Set = new Set();
             let delayedSet = new Set();
+            const lastDrawSet = new Set(getReferenceLastDrawNumbers().map(n => parseInt(n)));
 
             if (coloredDezenas) {
                 const sortedFreq = Object.entries(globalFrequencyMap).sort((a, b) => b[1] - a[1]);
@@ -1072,6 +1417,7 @@
                 const isPinned = pinnedSet.has(i);
                 const isExcluded = excludedSet.has(i);
                 const isSelectedInGame = selectedSet.has(i);
+                const isRepeatedFromLast = lastDrawSet.has(i);
 
                 let colorClass = 'border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200';
                 if (isPinned) {
@@ -1079,16 +1425,9 @@
                 } else if (isExcluded) {
                     colorClass = 'border-rose-400 bg-rose-100/80 dark:bg-rose-500/20 text-rose-800 dark:text-rose-300 line-through opacity-75';
                 } else if (isSelectedInGame) {
-                    if (currentCfg.isFestive) {
-                        if (hot10Set.has(i)) {
-                            colorClass = 'bg-gradient-to-br from-emerald-500 to-emerald-700 text-white border-amber-300 shadow-md virada-ball-festive ring-2 ring-amber-300 font-black';
-                        } else if (cold10Set.has(i)) {
-                            colorClass = 'bg-gradient-to-br from-amber-400 to-orange-600 text-slate-950 border-amber-200 shadow-md virada-ball-festive ring-2 ring-amber-200 font-black';
-                        } else if (delayedSet.has(i)) {
-                            colorClass = 'bg-gradient-to-br from-rose-500 to-red-700 text-white border-amber-300 shadow-md virada-ball-festive ring-2 ring-amber-300 font-black';
-                        } else {
-                            colorClass = 'bg-gradient-to-br from-amber-500 to-yellow-600 text-slate-950 border-amber-200 shadow-md virada-ball-festive ring-2 ring-amber-300 font-black';
-                        }
+                    // Dezena repetida do último concurso fica obrigatoriamente na cor VERMELHA
+                    if (isRepeatedFromLast) {
+                        colorClass = 'repeated-last-draw-ball animate-pop font-black';
                     } else if (hot10Set.has(i)) {
                         colorClass = 'bg-emerald-600 text-white border-emerald-700 shadow-md animate-pop font-black';
                     } else if (cold10Set.has(i)) {
@@ -1098,12 +1437,15 @@
                     } else {
                         colorClass = 'bg-slate-800 dark:bg-slate-600 text-white border-slate-900 shadow-md animate-pop font-black';
                     }
+                    if (currentCfg.isFestive && !isRepeatedFromLast) {
+                        colorClass += ' virada-ball-festive ring-2 ring-amber-300';
+                    }
                 }
 
                 btn.className = `number-ball w-10 h-10 rounded-full border flex items-center justify-center font-bold text-xs transition cursor-pointer hover:border-emerald-500 shadow-2xs select-none ${colorClass}`;
                 btn.textContent = displayLabel;
                 btn.dataset.value = i;
-                btn.title = `Dezena ${displayLabel} • Freq: ${globalFrequencyMap[i] || 0}x • Atraso: ${delayMap[i] || 0} conc.`;
+                btn.title = `Dezena ${displayLabel}${isRepeatedFromLast ? ' • REPETIDA DO ÚLTIMO CONCURSO' : ''} • Freq: ${globalFrequencyMap[i] || 0}x • Atraso: ${delayMap[i] || 0} conc.`;
 
                 btn.onclick = () => {
                     excludedNumbers = excludedNumbers.filter(n => n !== i);
@@ -1136,6 +1478,7 @@
 
             mainDiv.appendChild(fragment);
             numbersGrid.appendChild(mainDiv);
+            updateRepeatedCounterBadge(coloredDezenas || []);
         }
 
         function renderGameXray(nums) {
@@ -1161,8 +1504,9 @@
             }
 
             let repeated = 0;
-            if (historicalDraws.length > 0) {
-                const lastSet = new Set(historicalDraws[historicalDraws.length - 1].numeros);
+            const refNums = getReferenceLastDrawNumbers();
+            if (refNums.length > 0) {
+                const lastSet = new Set(refNums.map(n => parseInt(n)));
                 nums.forEach(n => { if (lastSet.has(n)) repeated++; });
             }
 
@@ -1211,9 +1555,9 @@
                     <span class="text-[9px] uppercase text-slate-400 font-bold">Pares / Ímpares</span>
                     <span class="font-extrabold text-emerald-600 dark:text-emerald-400">${evens}P / ${odds}I</span>
                 </div>
-                <div class="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-700/70 flex flex-col">
-                    <span class="text-[9px] uppercase text-slate-400 font-bold">Repetidas Últ.</span>
-                    <span class="font-extrabold text-indigo-600 dark:text-indigo-400">${repeated} dez.</span>
+                <div class="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-rose-200/80 dark:border-rose-500/30 flex flex-col">
+                    <span class="text-[9px] uppercase text-rose-500 dark:text-rose-400 font-bold">Repetidas Últ.</span>
+                    <span class="font-extrabold text-rose-600 dark:text-rose-400">${repeated} dez.</span>
                 </div>
                 <div class="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-700/70 flex flex-col">
                     <span class="text-[9px] uppercase text-slate-400 font-bold">Sequência Máx.</span>
@@ -1449,8 +1793,8 @@
                 if (sum < minAllowed || sum > maxAllowed) return false;
             }
 
-            if (filterRepetidas.checked && relaxLevel < 2 && historicalDraws.length > 0 && picks < (currentCfg.max - currentCfg.min + 1) * 0.6) {
-                const lastSet = new Set(historicalDraws[historicalDraws.length - 1].numeros);
+            if (filterRepetidas.checked && relaxLevel < 2 && getReferenceLastDrawNumbers().length > 0 && picks < (currentCfg.max - currentCfg.min + 1) * 0.6) {
+                const lastSet = new Set(getReferenceLastDrawNumbers().map(n => parseInt(n)));
                 let rep = 0;
                 nums.forEach(n => { if (lastSet.has(n)) rep++; });
                 const maxRepAllowed = Math.max(2, Math.round((historicalStats.repeatMax + (relaxLevel === 1 ? 1 : 0)) * scaleFactor));
@@ -1483,12 +1827,12 @@
         function generateGame() {
             const picksCount = parseInt(picksSelect.value);
             const rawClosure = parseInt(closureSelect.value);
-            const closureCount = Math.min(20, Math.max(1, rawClosure || 1));
+            const closureCount = Math.min(20, Math.max(1, rawClosure));
             const isMirrorActive = currentCfg.id === 'lotomania' && mirrorBetCheck.checked;
 
             const allBalls = document.querySelectorAll('.number-ball');
             allBalls.forEach(ball => {
-                ball.className = `number-ball w-10 h-10 rounded-full border-2 ${currentCfg.isFestive ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-200' : 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200'} flex items-center justify-center font-bold text-xs animate-spinning-ball`;
+                ball.className = `number-ball w-10 h-10 rounded-full border-2 border-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 flex items-center justify-center font-bold text-xs text-emerald-800 dark:text-emerald-200 animate-spinning-ball`;
             });
 
             setTimeout(() => {
@@ -1550,15 +1894,18 @@
 
                 const lastSelected = generatedGames[generatedGames.length - 1];
                 renderGrid(lastSelected);
-                if (currentCfg.isFestive) {
+                if (currentCfg.isFestive && viradaCanvas) {
                     viradaFestiveBanner.classList.add('animate-pop');
                     setTimeout(() => viradaFestiveBanner.classList.remove('animate-pop'), 450);
+                    spawnViradaFireworkBurst(window.innerWidth * 0.18, window.innerHeight * 0.24, 68);
+                    setTimeout(() => spawnViradaFireworkBurst(window.innerWidth * 0.50, window.innerHeight * 0.18, 76), 180);
+                    setTimeout(() => spawnViradaFireworkBurst(window.innerWidth * 0.82, window.innerHeight * 0.26, 68), 360);
                 }
                 renderGameXray(lastSelected);
                 renderExtraArea(drawnTrevos, drawnTeam);
 
                 const profileNames = { balanced: 'Equil.', hot: 'Quentes', cold: 'Frias', delayed: 'Atras.' };
-                const labelSuffix = closureCount > 1 ? `Lote ${closureCount}j • ${profileNames[currentProfile]}` : profileNames[currentProfile];
+                const labelSuffix = closureCount > 1 ? `Fech. ${closureCount}j • ${profileNames[currentProfile]}` : profileNames[currentProfile];
 
                 generatedGames.forEach(gameNums => {
                     const auditResult = auditGameFrequency(gameNums, drawnTrevos);
@@ -1582,7 +1929,6 @@
 
         function generateRandomGame() {
             const picksCount = parseInt(picksSelect.value);
-            const closureCount = Math.min(20, Math.max(1, parseInt(closureSelect.value) || 1));
             const parityMode = randParityFilter.value;
             const hotColdMode = randHotColdFilter.value;
             const sumMin = parseInt(randSumMin.value) || 0;
@@ -1594,6 +1940,7 @@
             });
 
             setTimeout(() => {
+                let selected = null;
                 const profileToUse = hotColdMode === 'random' ? null : hotColdMode;
                 const weightsMap = profileToUse ? getCachedWeights(profileToUse) : null;
 
@@ -1604,51 +1951,42 @@
                     if (!pinnedSet.has(i) && !excludedSet.has(i)) availableCandidates.push(i);
                 }
                 const neededFromPool = Math.max(0, picksCount - pinnedNumbers.length);
-                const generatedRandoms = [];
-                const seenSignatures = new Set();
 
-                for (let ticketIdx = 0; ticketIdx < closureCount; ticketIdx++) {
-                    let selected = null;
-                    for (let attempt = 0; attempt < 350; attempt++) {
-                        const sampled = weightsMap
-                            ? pickWeightedSubset(availableCandidates, weightsMap, neededFromPool, pinnedNumbers)
-                            : fisherYatesShuffle(availableCandidates).slice(0, neededFromPool);
+                for (let attempt = 0; attempt < 350; attempt++) {
+                    const sampled = weightsMap
+                        ? pickWeightedSubset(availableCandidates, weightsMap, neededFromPool, pinnedNumbers)
+                        : fisherYatesShuffle(availableCandidates).slice(0, neededFromPool);
 
-                        const temp = [...pinnedNumbers, ...sampled].sort((a, b) => a - b);
-                        if (temp.length < picksCount) continue;
-                        const sig = temp.join(',');
-                        if (seenSignatures.has(sig)) continue;
+                    const temp = [...pinnedNumbers, ...sampled].sort((a, b) => a - b);
+                    if (temp.length < picksCount) continue;
 
-                        const evens = temp.filter(n => n % 2 === 0).length;
-                        const odds = picksCount - evens;
+                    const evens = temp.filter(n => n % 2 === 0).length;
+                    const odds = picksCount - evens;
 
-                        if (parityMode === 'balanced' && Math.abs(evens - odds) > 2) continue;
-                        if (parityMode === 'moreEven' && evens <= odds) continue;
-                        if (parityMode === 'moreOdd' && odds <= evens) continue;
+                    if (parityMode === 'balanced' && Math.abs(evens - odds) > 2) continue;
+                    if (parityMode === 'moreEven' && evens <= odds) continue;
+                    if (parityMode === 'moreOdd' && odds <= evens) continue;
 
-                        const sum = temp.reduce((acc, curr) => acc + curr, 0);
-                        if (randSumMin.value && sum < sumMin) continue;
-                        if (randSumMax.value && sum > sumMax) continue;
+                    const sum = temp.reduce((acc, curr) => acc + curr, 0);
+                    if (randSumMin.value && sum < sumMin) continue;
+                    if (randSumMax.value && sum > sumMax) continue;
 
-                        if (filterConsecutivos.checked) {
-                            let seq = 1, maxSeq = 1;
-                            for (let i = 1; i < temp.length; i++) {
-                                if (temp[i] === temp[i - 1] + 1) { seq++; maxSeq = Math.max(maxSeq, seq); }
-                                else seq = 1;
-                            }
-                            if (maxSeq > (picksCount >= 15 ? 4 : 2)) continue;
+                    if (filterConsecutivos.checked) {
+                        let seq = 1, maxSeq = 1;
+                        for (let i = 1; i < temp.length; i++) {
+                            if (temp[i] === temp[i - 1] + 1) { seq++; maxSeq = Math.max(maxSeq, seq); }
+                            else seq = 1;
                         }
-
-                        selected = temp;
-                        break;
+                        if (maxSeq > (picksCount >= 15 ? 4 : 2)) continue;
                     }
 
-                    if (!selected) {
-                        const sampled = fisherYatesShuffle(availableCandidates).slice(0, neededFromPool);
-                        selected = [...pinnedNumbers, ...sampled].sort((a, b) => a - b);
-                    }
-                    generatedRandoms.push(selected);
-                    seenSignatures.add(selected.join(','));
+                    selected = temp;
+                    break;
+                }
+
+                if (!selected) {
+                    const sampled = fisherYatesShuffle(availableCandidates).slice(0, neededFromPool);
+                    selected = [...pinnedNumbers, ...sampled].sort((a, b) => a - b);
                 }
 
                 const drawnTeam = currentCfg.hasTeam ? timemaniaTeams[secureRandomInt(timemaniaTeams.length)] : '';
@@ -1659,16 +1997,16 @@
                     drawnTrevos = fisherYatesShuffle(trevPool).slice(0, currentCfg.trevosPicks).sort((a, b) => a - b);
                 }
 
-                const lastSelected = generatedRandoms[generatedRandoms.length - 1];
-                renderGrid(lastSelected);
-                renderGameXray(lastSelected);
+                renderGrid(selected);
+                if (currentCfg.isFestive && viradaCanvas) {
+                    spawnViradaFireworkBurst(window.innerWidth * 0.22, window.innerHeight * 0.24, 65);
+                    setTimeout(() => spawnViradaFireworkBurst(window.innerWidth * 0.78, window.innerHeight * 0.24, 65), 220);
+                }
+                renderGameXray(selected);
                 renderExtraArea(drawnTrevos, drawnTeam);
 
-                const suffix = closureCount > 1 ? `Aleatório • Lote ${closureCount}j` : 'Aleatório';
-                generatedRandoms.forEach(gameNums => {
-                    const auditResult = auditGameFrequency(gameNums, drawnTrevos);
-                    saveToHistory(`${currentCfg.name} (${suffix})`, currentCfg.id, gameNums, auditResult, drawnTeam, drawnTrevos, false);
-                });
+                const auditResult = auditGameFrequency(selected, drawnTrevos);
+                saveToHistory(`${currentCfg.name} (Aleatório)`, currentCfg.id, selected, auditResult, drawnTeam, drawnTrevos, false);
 
                 updateCharts();
             }, 260);
@@ -1747,7 +2085,7 @@
                 date: new Date().toLocaleDateString('pt-BR') + ' ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
             };
             historyData.unshift(newItem);
-            if (historyData.length > 100) historyData.pop();
+            if (historyData.length > 80) historyData.pop();
             localStorage.setItem('volante_history', JSON.stringify(historyData));
             renderHistory();
         }
@@ -1764,12 +2102,11 @@
 
             historyData.forEach(item => {
                 const cfg = itemCfgMap[item.lotteryKey] || currentCfg;
+                const refLastSet = new Set(getReferenceLastDrawNumbers(cfg).map(n => parseInt(n)));
                 const div = document.createElement('div');
                 div.className = `p-3 rounded-2xl border shadow-2xs flex flex-col gap-1.5 ${
                     item.isMirror
                         ? 'bg-orange-500/10 border-orange-500/30'
-                        : item.lotteryKey === 'megavirada'
-                        ? 'bg-amber-500/10 border-amber-500/35'
                         : 'bg-slate-50/90 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-700/70'
                 }`;
 
@@ -1792,11 +2129,18 @@
                     `;
                 }
 
-                const formattedNums = item.numbers.map(n => formatBallLabel(n, cfg)).join(', ');
+                // Destacar em vermelho também nos bilhetes salvos caso a dezena se repita do último concurso
+                const formattedNumsHTML = item.numbers.map(n => {
+                    const label = formatBallLabel(n, cfg);
+                    if (refLastSet.has(parseInt(n))) {
+                        return `<span class="inline-flex items-center justify-center px-1.5 py-0.5 rounded-md bg-red-600 text-white font-black text-[11px] shadow-2xs" title="Repetida do último concurso">${label}</span>`;
+                    }
+                    return `<span>${label}</span>`;
+                }).join(', ');
 
                 div.innerHTML = `
                     <div class="flex justify-between items-center text-slate-400 text-[10px]">
-                        <span class="font-extrabold ${item.isMirror ? 'text-orange-800 dark:text-orange-300' : item.lotteryKey === 'megavirada' ? 'text-amber-700 dark:text-amber-300' : 'text-slate-800 dark:text-slate-100'}">${item.lottery}</span>
+                        <span class="font-extrabold ${item.isMirror ? 'text-orange-800 dark:text-orange-300' : 'text-slate-800 dark:text-slate-100'}">${item.lottery}</span>
                         <div class="flex items-center gap-2">
                             <span>${item.date}</span>
                             <button onclick="loadTicketToBoard('${item.id}')" class="text-indigo-600 dark:text-indigo-400 hover:opacity-75 font-bold cursor-pointer" title="Carregar no Volante e Raio-X">👁️</button>
@@ -1804,7 +2148,7 @@
                         </div>
                     </div>
                     <div class="font-mono font-bold text-slate-900 dark:text-white text-xs bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-200/60 dark:border-slate-700/60 flex justify-between items-center gap-2">
-                        <span class="break-all">${formattedNums}</span>
+                        <div class="flex flex-wrap items-center gap-1 leading-relaxed">${formattedNumsHTML}</div>
                         ${item.liveHits !== undefined ? `<span class="bg-emerald-600 text-white text-[10px] px-2.5 py-0.5 rounded-full font-bold shadow-xs whitespace-nowrap">${item.liveHits}${item.liveTrevoHits !== undefined ? ' Dez + ' + item.liveTrevoHits + ' 🍀' : ' Acertos'}</span>` : ''}
                     </div>
                     ${extraInfoHTML}
@@ -1846,7 +2190,7 @@
                 <style>body { font-family: monospace; padding: 20px; text-align: center; }</style>
                 </head>
                 <body>
-                    <h2>VOLANTE DIGITAL PRO V8</h2>
+                    <h2>VOLANTE DIGITAL PRO V9</h2>
                     <h3>${item.lottery}</h3>
                     <p>Data: ${item.date}</p>
                     <hr/>
@@ -1882,7 +2226,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `jogos_volante_v8_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.download = `jogos_volante_v9_${new Date().toISOString().slice(0, 10)}.csv`;
             a.click();
             URL.revokeObjectURL(url);
         };
@@ -2168,6 +2512,7 @@
 
                         if (tempDraws.length > 0) {
                             historicalDraws = tempDraws;
+                            hasCustomSpreadsheet = true;
                         }
 
                         processAnalytics();
@@ -2181,7 +2526,11 @@
                         localStorage.setItem('volante_history', JSON.stringify(historyData));
                         renderHistory();
                         renderDashboard();
-                        if (lastDisplayedGame) renderGameXray(lastDisplayedGame);
+                        renderOnlineTelemetryBox();
+                        if (lastDisplayedGame) {
+                            renderGrid(lastDisplayedGame);
+                            renderGameXray(lastDisplayedGame);
+                        }
                         updateCharts();
                     } catch (err) {
                         statusMessage.textContent = "Erro ao processar planilha.";
@@ -2206,6 +2555,215 @@
             renderHistory();
             exclusiveCheckerDashboard.classList.add('hidden');
         };
+
+        // =========================================================================
+        // MOTOR DE FOGOS DE ARTIFÍCIO & CONFETES DE FIM DE ANO (JANELA COMPLETA)
+        // =========================================================================
+        const viradaCanvas = document.getElementById('viradaFireworksCanvas');
+        const viradaGarlandLights = document.getElementById('viradaGarlandLights');
+        const viradaGlobalGarland = document.getElementById('viradaGlobalGarland');
+        const cartelaMainContainer = document.getElementById('cartelaMainContainer');
+        const triggerViradaBurstBtn = document.getElementById('triggerViradaBurstBtn');
+        let viradaAnimFrameId = null;
+        let viradaParticles = [];
+        let viradaAutoBurstTimer = null;
+
+        function spawnViradaFireworkBurst(customX = null, customY = null, count = 58) {
+            if (!viradaCanvas || !currentCfg.isFestive) return;
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            if (w === 0 || h === 0) return;
+
+            const originX = customX !== null ? customX : (w * (0.08 + secureRandomFloat() * 0.84));
+            const originY = customY !== null ? customY : (h * (0.10 + secureRandomFloat() * 0.62));
+            const festiveColors = ['#facc15', '#fbbf24', '#10b981', '#34d399', '#f43f5e', '#ffffff', '#fb923c', '#38bdf8'];
+
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (secureRandomFloat() - 0.5) * 0.25;
+                const speed = 1.8 + secureRandomFloat() * 5.4;
+                viradaParticles.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 0.8,
+                    alpha: 1,
+                    decay: 0.010 + secureRandomFloat() * 0.014,
+                    size: 2.5 + secureRandomFloat() * 3.4,
+                    color: festiveColors[secureRandomInt(festiveColors.length)],
+                    isStar: i % 4 === 0,
+                    rotation: secureRandomFloat() * Math.PI * 2,
+                    vRot: (secureRandomFloat() - 0.5) * 0.18
+                });
+            }
+        }
+
+        function spawnViradaConfettiDrop() {
+            if (!viradaCanvas || !currentCfg.isFestive) return;
+            const w = window.innerWidth;
+            if (w === 0) return;
+            const festiveColors = ['#facc15', '#10b981', '#f59e0b', '#fb7185', '#fef08a', '#38bdf8'];
+            viradaParticles.push({
+                x: secureRandomFloat() * w,
+                y: -10,
+                vx: (secureRandomFloat() - 0.5) * 1.5,
+                vy: 1.4 + secureRandomFloat() * 2.2,
+                alpha: 0.94,
+                decay: 0.0026,
+                size: 3.6 + secureRandomFloat() * 2.8,
+                color: festiveColors[secureRandomInt(festiveColors.length)],
+                isConfetti: true,
+                rotation: secureRandomFloat() * Math.PI * 2,
+                vRot: (secureRandomFloat() - 0.5) * 0.14
+            });
+        }
+
+        function startViradaCelebrationFX() {
+            if (!viradaCanvas) return;
+            stopViradaCelebrationFX();
+
+            document.documentElement.classList.add('virada-theme-active');
+            viradaCanvas.classList.remove('hidden');
+
+            if (viradaGlobalGarland) {
+                viradaGlobalGarland.classList.remove('hidden');
+                viradaGlobalGarland.classList.add('flex');
+            }
+            if (viradaGarlandLights) {
+                viradaGarlandLights.classList.remove('hidden');
+                viradaGarlandLights.classList.add('flex');
+            }
+            if (cartelaMainContainer) {
+                cartelaMainContainer.classList.add('virada-festive-card');
+            }
+
+            const ctx = viradaCanvas.getContext('2d');
+            const resizeCanvas = () => {
+                if (!viradaCanvas) return;
+                viradaCanvas.width = window.innerWidth;
+                viradaCanvas.height = window.innerHeight;
+            };
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            viradaCanvas._resizeHandler = resizeCanvas;
+
+            // Rajada inicial panorâmica em toda a janela ao entrar na Mega da Virada
+            spawnViradaFireworkBurst(window.innerWidth * 0.18, window.innerHeight * 0.25, 62);
+            setTimeout(() => spawnViradaFireworkBurst(window.innerWidth * 0.50, window.innerHeight * 0.18, 68), 200);
+            setTimeout(() => spawnViradaFireworkBurst(window.innerWidth * 0.82, window.innerHeight * 0.28, 62), 400);
+
+            viradaAutoBurstTimer = setInterval(() => {
+                if (currentCfg.isFestive && !document.hidden) {
+                    spawnViradaFireworkBurst(null, null, 52);
+                }
+            }, 2800);
+
+            let frameCounter = 0;
+            function animateViradaLoop() {
+                if (!currentCfg.isFestive) return;
+
+                ctx.clearRect(0, 0, viradaCanvas.width, viradaCanvas.height);
+                frameCounter++;
+                if (frameCounter % 3 === 0 && viradaParticles.length < 300) {
+                    spawnViradaConfettiDrop();
+                }
+
+                for (let i = viradaParticles.length - 1; i >= 0; i--) {
+                    const p = viradaParticles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rotation += p.vRot;
+
+                    if (p.isConfetti) {
+                        p.vx += Math.sin(frameCounter * 0.05 + i) * 0.035;
+                    } else {
+                        p.vy += 0.048;
+                        p.vx *= 0.985;
+                    }
+                    p.alpha -= p.decay;
+
+                    if (p.alpha <= 0 || p.y > viradaCanvas.height + 20) {
+                        viradaParticles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rotation);
+                    ctx.fillStyle = p.color;
+                    ctx.shadowColor = p.color;
+                    ctx.shadowBlur = p.isConfetti ? 3 : 10;
+
+                    if (p.isConfetti) {
+                        ctx.fillRect(-p.size, -p.size * 0.5, p.size * 2, p.size);
+                    } else if (p.isStar) {
+                        ctx.beginPath();
+                        for (let s = 0; s < 5; s++) {
+                            const rOuter = p.size * 1.45;
+                            const rInner = p.size * 0.55;
+                            const a1 = (s * Math.PI * 2) / 5;
+                            const a2 = a1 + Math.PI / 5;
+                            if (s === 0) ctx.moveTo(Math.cos(a1) * rOuter, Math.sin(a1) * rOuter);
+                            else ctx.lineTo(Math.cos(a1) * rOuter, Math.sin(a1) * rOuter);
+                            ctx.lineTo(Math.cos(a2) * rInner, Math.sin(a2) * rInner);
+                        }
+                        ctx.closePath();
+                        ctx.fill();
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+
+                viradaAnimFrameId = requestAnimationFrame(animateViradaLoop);
+            }
+
+            viradaAnimFrameId = requestAnimationFrame(animateViradaLoop);
+        }
+
+        function stopViradaCelebrationFX() {
+            document.documentElement.classList.remove('virada-theme-active');
+            if (viradaAnimFrameId) {
+                cancelAnimationFrame(viradaAnimFrameId);
+                viradaAnimFrameId = null;
+            }
+            if (viradaAutoBurstTimer) {
+                clearInterval(viradaAutoBurstTimer);
+                viradaAutoBurstTimer = null;
+            }
+            if (viradaCanvas && viradaCanvas._resizeHandler) {
+                window.removeEventListener('resize', viradaCanvas._resizeHandler);
+                viradaCanvas._resizeHandler = null;
+            }
+            viradaParticles = [];
+            if (viradaCanvas) {
+                const ctx = viradaCanvas.getContext('2d');
+                ctx.clearRect(0, 0, viradaCanvas.width, viradaCanvas.height);
+                viradaCanvas.classList.add('hidden');
+            }
+            if (viradaGlobalGarland) {
+                viradaGlobalGarland.classList.add('hidden');
+                viradaGlobalGarland.classList.remove('flex');
+            }
+            if (viradaGarlandLights) {
+                viradaGarlandLights.classList.add('hidden');
+                viradaGarlandLights.classList.remove('flex');
+            }
+            if (cartelaMainContainer) {
+                cartelaMainContainer.classList.remove('virada-festive-card');
+            }
+        }
+
+        if (triggerViradaBurstBtn) {
+            triggerViradaBurstBtn.onclick = () => {
+                if (!viradaCanvas) return;
+                spawnViradaFireworkBurst(window.innerWidth * 0.16, window.innerHeight * 0.25, 68);
+                setTimeout(() => spawnViradaFireworkBurst(window.innerWidth * 0.50, window.innerHeight * 0.18, 74), 150);
+                setTimeout(() => spawnViradaFireworkBurst(window.innerWidth * 0.84, window.innerHeight * 0.28, 68), 300);
+            };
+        }
 
         initTheme();
         renderTabs();
