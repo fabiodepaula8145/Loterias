@@ -303,11 +303,26 @@
                         <div class="flex flex-col">
                             <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Fechamento / Desdobramento</label>
                             <select id="closureSelect" class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500 mt-1 cursor-pointer">
-                                <option value="1">Jogo Simples (1 bilhete)</option>
-                                <option value="3">Fechamento Cobertura (3 bilhetes)</option>
-                                <option value="5">Fechamento Cobertura (5 bilhetes)</option>
-                                <option value="8">Fechamento Expandido (8 bilhetes)</option>
-                                <option value="10">Fechamento Matriz (10 bilhetes)</option>
+                                <option value="1">Jogo Simples (1 jogo)</option>
+                                <option value="2">Fechamento / Lote (2 jogos distintos)</option>
+                                <option value="3">Fechamento / Lote (3 jogos distintos)</option>
+                                <option value="4">Fechamento / Lote (4 jogos distintos)</option>
+                                <option value="5">Fechamento / Lote (5 jogos distintos)</option>
+                                <option value="6">Fechamento / Lote (6 jogos distintos)</option>
+                                <option value="7">Fechamento / Lote (7 jogos distintos)</option>
+                                <option value="8">Fechamento / Lote (8 jogos distintos)</option>
+                                <option value="9">Fechamento / Lote (9 jogos distintos)</option>
+                                <option value="10">Fechamento / Lote (10 jogos distintos)</option>
+                                <option value="11">Fechamento / Lote (11 jogos distintos)</option>
+                                <option value="12">Fechamento / Lote (12 jogos distintos)</option>
+                                <option value="13">Fechamento / Lote (13 jogos distintos)</option>
+                                <option value="14">Fechamento / Lote (14 jogos distintos)</option>
+                                <option value="15">Fechamento / Lote (15 jogos distintos)</option>
+                                <option value="16">Fechamento / Lote (16 jogos distintos)</option>
+                                <option value="17">Fechamento / Lote (17 jogos distintos)</option>
+                                <option value="18">Fechamento / Lote (18 jogos distintos)</option>
+                                <option value="19">Fechamento / Lote (19 jogos distintos)</option>
+                                <option value="20">Fechamento / Lote (20 jogos distintos)</option>
                             </select>
                         </div>
                     </div>
@@ -1877,6 +1892,24 @@
                     }
 
                     if (!bestCandidate) {
+                        for (let fb = 0; fb < 120; fb++) {
+                            const cand = buildQuotaGuidedCandidate(availableCandidates, weightsMap, neededFromPool, picksCount);
+                            if (!generatedSignatures.has(cand.join(','))) {
+                                bestCandidate = cand;
+                                break;
+                            }
+                        }
+                    }
+                    if (!bestCandidate) {
+                        for (let fbRand = 0; fbRand < 200; fbRand++) {
+                            const shuffledCand = [...pinnedNumbers, ...fisherYatesShuffle(availableCandidates).slice(0, neededFromPool)].sort((a, b) => a - b);
+                            if (!generatedSignatures.has(shuffledCand.join(','))) {
+                                bestCandidate = shuffledCand;
+                                break;
+                            }
+                        }
+                    }
+                    if (!bestCandidate) {
                         bestCandidate = buildQuotaGuidedCandidate(availableCandidates, weightsMap, neededFromPool, picksCount);
                     }
 
@@ -1989,6 +2022,55 @@
                     selected = [...pinnedNumbers, ...sampled].sort((a, b) => a - b);
                 }
 
+                const closureCount = Math.min(20, Math.max(1, parseInt(closureSelect.value) || 1));
+                const generatedRandomGames = [selected];
+                const randomSignatures = new Set([selected.join(',')]);
+
+                for (let rIdx = 1; rIdx < closureCount; rIdx++) {
+                    let nextRand = null;
+                    for (let attempt = 0; attempt < 350; attempt++) {
+                        const sampled = weightsMap
+                            ? pickWeightedSubset(availableCandidates, weightsMap, neededFromPool, pinnedNumbers)
+                            : fisherYatesShuffle(availableCandidates).slice(0, neededFromPool);
+                        const temp = [...pinnedNumbers, ...sampled].sort((a, b) => a - b);
+                        if (temp.length < picksCount || randomSignatures.has(temp.join(','))) continue;
+
+                        const evens = temp.filter(n => n % 2 === 0).length;
+                        const odds = picksCount - evens;
+                        if (parityMode === 'balanced' && Math.abs(evens - odds) > 2) continue;
+                        if (parityMode === 'moreEven' && evens <= odds) continue;
+                        if (parityMode === 'moreOdd' && odds <= evens) continue;
+
+                        const sum = temp.reduce((acc, curr) => acc + curr, 0);
+                        if (randSumMin.value && sum < sumMin) continue;
+                        if (randSumMax.value && sum > sumMax) continue;
+
+                        if (filterConsecutivos.checked) {
+                            let seq = 1, maxSeq = 1;
+                            for (let i = 1; i < temp.length; i++) {
+                                if (temp[i] === temp[i - 1] + 1) { seq++; maxSeq = Math.max(maxSeq, seq); }
+                                else seq = 1;
+                            }
+                            if (maxSeq > (picksCount >= 15 ? 4 : 2)) continue;
+                        }
+                        nextRand = temp;
+                        break;
+                    }
+                    if (!nextRand) {
+                        for (let fb = 0; fb < 200; fb++) {
+                            const cand = [...pinnedNumbers, ...fisherYatesShuffle(availableCandidates).slice(0, neededFromPool)].sort((a, b) => a - b);
+                            if (!randomSignatures.has(cand.join(','))) {
+                                nextRand = cand;
+                                break;
+                            }
+                        }
+                    }
+                    if (nextRand) {
+                        generatedRandomGames.push(nextRand);
+                        randomSignatures.add(nextRand.join(','));
+                    }
+                }
+
                 const drawnTeam = currentCfg.hasTeam ? timemaniaTeams[secureRandomInt(timemaniaTeams.length)] : '';
                 let drawnTrevos = [];
                 if (currentCfg.hasTrevos) {
@@ -1997,16 +2079,20 @@
                     drawnTrevos = fisherYatesShuffle(trevPool).slice(0, currentCfg.trevosPicks).sort((a, b) => a - b);
                 }
 
-                renderGrid(selected);
+                const lastSelected = generatedRandomGames[generatedRandomGames.length - 1];
+                renderGrid(lastSelected);
                 if (currentCfg.isFestive && viradaCanvas) {
                     spawnViradaFireworkBurst(window.innerWidth * 0.22, window.innerHeight * 0.24, 65);
                     setTimeout(() => spawnViradaFireworkBurst(window.innerWidth * 0.78, window.innerHeight * 0.24, 65), 220);
                 }
-                renderGameXray(selected);
+                renderGameXray(lastSelected);
                 renderExtraArea(drawnTrevos, drawnTeam);
 
-                const auditResult = auditGameFrequency(selected, drawnTrevos);
-                saveToHistory(`${currentCfg.name} (Aleatório)`, currentCfg.id, selected, auditResult, drawnTeam, drawnTrevos, false);
+                const randLabel = closureCount > 1 ? `${currentCfg.name} (Aleat. ${closureCount}j)` : `${currentCfg.name} (Aleatório)`;
+                generatedRandomGames.forEach(gNums => {
+                    const auditResult = auditGameFrequency(gNums, drawnTrevos);
+                    saveToHistory(randLabel, currentCfg.id, gNums, auditResult, drawnTeam, drawnTrevos, false);
+                });
 
                 updateCharts();
             }, 260);
